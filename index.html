@@ -159,50 +159,65 @@
 
 <!-- ============ ANIMATED BANNER (original SVG, no text about you) ============ -->
 <div class="banner">
-<svg viewBox="0 0 1400 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated illustration: a power grid, homes with solar panels, wind turbines, an electric boiler, a battery and a port with charging, refrigerated containers, lighting, a quay crane and shore power for a ship exchange energy packets through a central AI energy management hub.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 385" role="img" aria-label="Animated energy system: power grid, homes with solar panels, wind turbines, an electric boiler with thermal storage feeding a district heating network, a battery, and a port with charging, refrigerated containers, lighting, a quay crane and shore power. Electricity flows along a power line, heat flows through district heating pipes, and an AI energy management system exchanges data and control signals with every asset, responds to day-ahead prices and blocks a false price signal.">
   <defs>
     <radialGradient id="hubg" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#5fc4cb" stop-opacity=".55"/>
-      <stop offset="100%" stop-color="#5fc4cb" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#5fc4cb" stop-opacity=".55"/><stop offset="100%" stop-color="#5fc4cb" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="lampg" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#f2b84b" stop-opacity=".6"/>
-      <stop offset="100%" stop-color="#f2b84b" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#f2b84b" stop-opacity=".7"/><stop offset="100%" stop-color="#f2b84b" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#ffffff" opacity=".07"/>
-    </pattern>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#ffffff" opacity=".07"/></pattern>
     <path id="bolt" d="M2 -7 L-3 1 L0 1 L-2 7 L3 -1 L0 -1 Z"/>
+    <!-- links between assets and the AI-EMS hub -->
+    <path id="p0" d="M374 262 C 500 262, 610 215, 682 198"/>
+    <path id="p1" d="M150 236 C 330 236, 560 172, 682 176"/>
+    <path id="p2" d="M515 214 C 590 214, 650 200, 686 190"/>
+    <path id="p3" d="M622 236 C 640 215, 668 207, 692 207"/>
+    <path id="p4" d="M855 258 C 845 220, 790 205, 755 200"/>
+    <path id="p5" d="M1080 140 C 960 150, 830 178, 760 182"/>
+    <path id="p6" d="M1000 258 C 980 230, 900 196, 762 190"/>
+    <path id="p7" d="M1176 286 C 1192 266, 1210 266, 1222 284"/>
+    <path id="bus" d="M60 322 L1169 322"/>
+    <path id="dhs" d="M672 310 L672 338 L80 338 L80 310"/>
+    <path id="dhs2" d="M672 338 L175 338 L175 310"/>
+    <path id="sunarc" d="M30 250 Q 700 -170 1370 250"/>
+    <path id="mkt" d="M960 96 C 930 140, 800 150, 752 165"/>
+    <path id="atk" d="M520 18 C 600 40, 650 110, 688 160"/>
   </defs>
 
-  <rect width="1400" height="380" fill="url(#dots)"/>
+  <rect width="1400" height="385" fill="url(#dots)"/>
 
-  <!-- sun -->
-  <g transform="translate(90 70)">
-    <circle r="22" fill="#f2b84b" opacity=".9"/>
-    <g stroke="#f2b84b" stroke-width="3" stroke-linecap="round" opacity=".7">
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="40s" repeatCount="indefinite"/>
-      <line x1="0" y1="-32" x2="0" y2="-40"/><line x1="0" y1="32" x2="0" y2="40"/>
-      <line x1="-32" y1="0" x2="-40" y2="0"/><line x1="32" y1="0" x2="40" y2="0"/>
-      <line x1="23" y1="23" x2="28" y2="28"/><line x1="-23" y1="-23" x2="-28" y2="-28"/>
-      <line x1="23" y1="-23" x2="28" y2="-28"/><line x1="-23" y1="23" x2="-28" y2="28"/>
+  <!-- ===== 5. DAY-NIGHT: sky, stars, moon, moving sun ===== -->
+  <g>
+    <rect width="1400" height="310" fill="#020a14" opacity="0"><animate attributeName="opacity" values=".35;0;0;.6;.6;.35" keyTimes="0;.06;.44;.56;.94;1" dur="24s" repeatCount="indefinite"/></rect>
+    <g fill="#ffffff">
+      <animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;.48;.58;.92;1" dur="24s" repeatCount="indefinite"/>
+      <circle cx="160" cy="40" r="1.4"/><circle cx="240" cy="95" r="1.2"/><circle cx="420" cy="30" r="1.5"/><circle cx="560" cy="80" r="1.2"/>
+      <circle cx="800" cy="40" r="1.3"/><circle cx="1110" cy="50" r="1.4"/><circle cx="1180" cy="20" r="1.1"/><circle cx="350" cy="60" r="1"/>
+      <g transform="translate(300 70)"><circle r="16" fill="#e8eef5"/><circle cx="7" cy="-5" r="14" fill="#0f2a44"/></g>
+    </g>
+    <g>
+      <animateMotion dur="24s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear"><mpath href="#sunarc"/></animateMotion>
+      <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.47;.52;.98;1" dur="24s" repeatCount="indefinite"/>
+      <circle r="20" fill="#f2b84b" opacity=".95"/>
+      <g stroke="#f2b84b" stroke-width="3" stroke-linecap="round" opacity=".7">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="30s" repeatCount="indefinite"/>
+        <line x1="0" y1="-29" x2="0" y2="-36"/><line x1="0" y1="29" x2="0" y2="36"/><line x1="-29" y1="0" x2="-36" y2="0"/><line x1="29" y1="0" x2="36" y2="0"/>
+        <line x1="21" y1="21" x2="26" y2="26"/><line x1="-21" y1="-21" x2="-26" y2="-26"/><line x1="21" y1="-21" x2="26" y2="-26"/><line x1="-21" y1="21" x2="-26" y2="26"/>
+      </g>
     </g>
   </g>
-
-  <!-- ground and sea -->
-  <rect x="0" y="310" width="1175" height="70" fill="#0b2238"/>
+  <!-- ===== ground and sea ===== -->
+  <rect x="0" y="310" width="1175" height="75" fill="#0b2238"/>
   <line x1="0" y1="310" x2="1175" y2="310" stroke="#5fc4cb" stroke-opacity=".35" stroke-width="2"/>
-  <rect x="1175" y="318" width="225" height="62" fill="#0c3a5a"/>
+  <rect x="1175" y="318" width="225" height="67" fill="#0c3a5a"/>
   <g stroke="#5fc4cb" stroke-opacity=".35" stroke-width="2" fill="none">
-    <path d="M1180 340 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0">
-      <animateTransform attributeName="transform" type="translate" values="0 0;-20 0;0 0" dur="4s" repeatCount="indefinite"/>
-    </path>
-    <path d="M1180 360 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0">
-      <animateTransform attributeName="transform" type="translate" values="-20 0;0 0;-20 0" dur="5s" repeatCount="indefinite"/>
-    </path>
+    <path d="M1180 340 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"><animateTransform attributeName="transform" type="translate" values="0 0;-20 0;0 0" dur="4s" repeatCount="indefinite"/></path>
+    <path d="M1180 360 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"><animateTransform attributeName="transform" type="translate" values="-20 0;0 0;-20 0" dur="5s" repeatCount="indefinite"/></path>
   </g>
 
-  <!-- POWER GRID: transmission tower, lines to the left edge, substation transformer -->
+  <!-- ===== power grid ===== -->
   <g stroke="#d5e3ef" fill="none">
     <path d="M0 196 Q 120 214 252 178" stroke-width="1.5" opacity=".7"/>
     <path d="M0 220 Q 120 238 258 203" stroke-width="1.5" opacity=".7"/>
@@ -218,83 +233,89 @@
       <line x1="275" y1="220" x2="295" y2="185"/><line x1="295" y1="220" x2="277" y2="185"/>
     </g>
   </g>
+  <rect x="334" y="252" width="40" height="58" rx="3" fill="#1d4a6e" stroke="#5fc4cb" stroke-opacity=".6"/>
+  <g stroke="#5fc4cb" stroke-opacity=".5" stroke-width="2"><line x1="342" y1="262" x2="342" y2="300"/><line x1="350" y1="262" x2="350" y2="300"/><line x1="358" y1="262" x2="358" y2="300"/><line x1="366" y1="262" x2="366" y2="300"/></g>
+  <use href="#bolt" x="354" y="243" fill="#f2b84b"/>
+
+  <!-- ===== 1 OFF: original links, all packets flow into the hub ===== -->
+  <!-- ===== 1 ON: data/control links (thin, dotted) ===== -->
   <g>
-    <rect x="334" y="252" width="40" height="58" rx="3" fill="#1d4a6e" stroke="#5fc4cb" stroke-opacity=".6"/>
-    <g stroke="#5fc4cb" stroke-opacity=".5" stroke-width="2">
-      <line x1="342" y1="262" x2="342" y2="300"/><line x1="350" y1="262" x2="350" y2="300"/>
-      <line x1="358" y1="262" x2="358" y2="300"/><line x1="366" y1="262" x2="366" y2="300"/>
+    <g fill="none" stroke="#7fd1d7" stroke-opacity=".45" stroke-width="1.3" stroke-dasharray="2 5">
+      <use href="#p0"/><use href="#p1"/><use href="#p2"/><use href="#p3"/><use href="#p4"/><use href="#p5"/><use href="#p6"/>
     </g>
-    <use href="#bolt" x="354" y="243" fill="#f2b84b"/>
   </g>
 
-  <!-- energy links (drawn under the assets) -->
-  <g fill="none" stroke="#5fc4cb" stroke-opacity=".28" stroke-width="2" stroke-dasharray="6 6">
-    <path id="p0" d="M374 268 C 500 268, 610 215, 682 198"/>
-    <path id="p1" d="M150 238 C 330 238, 560 172, 682 176"/>
-    <path id="p2" d="M515 214 C 590 214, 650 200, 686 190"/>
-    <path id="p3" d="M622 236 C 640 215, 668 207, 692 207"/>
-    <path id="p4" d="M855 262 C 845 220, 790 205, 755 200"/>
-    <path id="p5" d="M1080 140 C 960 150, 830 178, 760 182"/>
-    <path id="p6" d="M1000 262 C 980 230, 900 196, 762 190"/>
-  </g>
-
-  <!-- homes with PV -->
+  <!-- ===== houses (bodies) ===== -->
   <g>
     <rect x="40" y="250" width="80" height="60" fill="#1d4a6e"/>
     <polygon points="32,252 80,212 128,252" fill="#244f73"/>
-    <polygon points="58,236 82,216 106,236" fill="#0e7c86"/>
     <rect x="70" y="280" width="18" height="30" fill="#0f2a44"/>
     <rect x="140" y="262" width="70" height="48" fill="#1d4a6e"/>
     <polygon points="133,264 175,230 217,264" fill="#244f73"/>
-    <polygon points="150,252 175,233 198,252" fill="#0e7c86"/>
-    <rect x="154" y="276" width="16" height="12" fill="#f2b84b" opacity=".8"/>
-    <rect x="182" y="276" width="16" height="12" fill="#f2b84b" opacity=".8"/>
   </g>
-
-  <!-- wind turbines -->
   <g>
-    <polygon points="424,310 430,140 436,310" fill="#d5e3ef"/>
-    <g transform="translate(430 140)">
-      <g fill="#ffffff">
-        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5s" repeatCount="indefinite"/>
-        <path d="M0 0 L-4 -58 L0 -62 L4 -58 Z"/>
-        <path d="M0 0 L-4 -58 L0 -62 L4 -58 Z" transform="rotate(120)"/>
-        <path d="M0 0 L-4 -58 L0 -62 L4 -58 Z" transform="rotate(240)"/>
-      </g>
-      <circle r="5" fill="#5fc4cb"/>
+    <g fill="#2fb3bd">
+      <animate attributeName="fill" values="#2fb3bd;#2fb3bd;#0b4f57;#0b4f57;#2fb3bd" keyTimes="0;.44;.54;.96;1" dur="24s" repeatCount="indefinite"/>
+      <polygon points="58,236 82,216 106,236"/><polygon points="150,252 175,233 198,252"/>
     </g>
-    <polygon points="505,310 510,175 515,310" fill="#d5e3ef"/>
-    <g transform="translate(510 175)">
-      <g fill="#ffffff">
-        <animateTransform attributeName="transform" type="rotate" from="60" to="420" dur="6.5s" repeatCount="indefinite"/>
-        <path d="M0 0 L-3.5 -46 L0 -50 L3.5 -46 Z"/>
-        <path d="M0 0 L-3.5 -46 L0 -50 L3.5 -46 Z" transform="rotate(120)"/>
-        <path d="M0 0 L-3.5 -46 L0 -50 L3.5 -46 Z" transform="rotate(240)"/>
-      </g>
-      <circle r="4" fill="#5fc4cb"/>
+    <g fill="#f2b84b">
+      <animate attributeName="opacity" values=".25;.15;.15;1;1;.25" keyTimes="0;.08;.45;.55;.95;1" dur="24s" repeatCount="indefinite"/>
+      <rect x="154" y="276" width="16" height="12"/><rect x="182" y="276" width="16" height="12"/>
     </g>
   </g>
 
-  <!-- electric boiler with heat -->
+  <!-- ===== wind turbines ===== -->
+  <polygon points="424,310 430,140 436,310" fill="#d5e3ef"/>
+  <g transform="translate(430 140)">
+    <g fill="#ffffff"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5s" repeatCount="indefinite"/>
+      <path d="M0 0 L-4 -58 L0 -62 L4 -58 Z"/><path d="M0 0 L-4 -58 L0 -62 L4 -58 Z" transform="rotate(120)"/><path d="M0 0 L-4 -58 L0 -62 L4 -58 Z" transform="rotate(240)"/></g>
+    <circle r="5" fill="#5fc4cb"/>
+  </g>
+  <polygon points="505,310 510,175 515,310" fill="#d5e3ef"/>
+  <g transform="translate(510 175)">
+    <g fill="#ffffff"><animateTransform attributeName="transform" type="rotate" from="60" to="420" dur="6.5s" repeatCount="indefinite"/>
+      <path d="M0 0 L-3.5 -46 L0 -50 L3.5 -46 Z"/><path d="M0 0 L-3.5 -46 L0 -50 L3.5 -46 Z" transform="rotate(120)"/><path d="M0 0 L-3.5 -46 L0 -50 L3.5 -46 Z" transform="rotate(240)"/></g>
+    <circle r="4" fill="#5fc4cb"/>
+  </g>
+
+  <!-- ===== electric boiler ===== -->
+  <rect x="600" y="240" width="44" height="70" rx="20" fill="#1d4a6e" stroke="#5fc4cb" stroke-opacity=".5"/>
   <g>
-    <rect x="600" y="240" width="44" height="70" rx="20" fill="#1d4a6e" stroke="#5fc4cb" stroke-opacity=".5"/>
-    <rect x="610" y="262" width="24" height="6" fill="#f2b84b"/>
-    <g stroke="#f2b84b" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8">
-      <path d="M612 232 q-6 -8 0 -16 q6 -8 0 -16"><animate attributeName="opacity" values="0;1;0" dur="2.4s" repeatCount="indefinite"/></path>
-      <path d="M632 232 q-6 -8 0 -16 q6 -8 0 -16"><animate attributeName="opacity" values="1;0;1" dur="2.4s" repeatCount="indefinite"/></path>
+    <rect x="610" y="262" width="24" height="6" fill="#3b6a8f">
+      <animate attributeName="fill" values="#3b6a8f;#3b6a8f;#f2b84b;#f2b84b;#3b6a8f;#3b6a8f" keyTimes="0;.66;.68;.95;.97;1" dur="24s" repeatCount="indefinite"/>
+    </rect>
+    <g stroke="#f2b84b" stroke-width="2.5" fill="none" stroke-linecap="round">
+      <animate attributeName="opacity" values="0;0;.9;.9;0;0" keyTimes="0;.66;.68;.95;.97;1" dur="24s" repeatCount="indefinite"/>
+      <path d="M612 232 q-6 -8 0 -16 q6 -8 0 -16"/><path d="M632 232 q-6 -8 0 -16 q6 -8 0 -16"/>
     </g>
   </g>
 
-  <!-- AI energy management hub -->
+  <!-- ===== 2. thermal storage tank + district heating pipes ===== -->
+  <g>
+    <g fill="none" stroke-width="3">
+      <use href="#dhs" stroke="#ff7a59" stroke-opacity=".8"/>
+      <use href="#dhs2" stroke="#ff7a59" stroke-opacity=".8"/>
+      <path d="M684 310 L684 346 L92 346 L92 310 M184 346 L184 310" stroke="#5aa9e6" stroke-opacity=".55"/>
+    </g>
+    <rect x="655" y="248" width="35" height="62" rx="6" fill="#1d4a6e" stroke="#ff7a59" stroke-opacity=".7" stroke-width="1.5"/>
+    <rect x="659" y="276" width="27" height="30" rx="3" fill="#ff7a59" opacity=".75">
+      <animate attributeName="height" values="30;8;40;30" keyTimes="0;.667;.958;1" dur="24s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="276;298;266;276" keyTimes="0;.667;.958;1" dur="24s" repeatCount="indefinite"/>
+    </rect>
+    <g fill="#ff7a59">
+      <circle r="4"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#dhs"/></animateMotion></circle>
+      <circle r="4"><animateMotion dur="7s" begin="-2.3s" repeatCount="indefinite"><mpath href="#dhs"/></animateMotion></circle>
+      <circle r="4"><animateMotion dur="7s" begin="-4.6s" repeatCount="indefinite"><mpath href="#dhs"/></animateMotion></circle>
+      <circle r="4"><animateMotion dur="6s" begin="-3s" repeatCount="indefinite"><mpath href="#dhs2"/></animateMotion></circle>
+    </g>
+  </g>
+
+  <!-- ===== AI-EMS hub ===== -->
   <g transform="translate(720 185)">
-    <circle r="70" fill="url(#hubg)">
-      <animate attributeName="r" values="58;76;58" dur="3s" repeatCount="indefinite"/>
-    </circle>
+    <circle r="70" fill="url(#hubg)"><animate attributeName="r" values="58;76;58" dur="3s" repeatCount="indefinite"/></circle>
     <circle r="40" fill="#0f2a44" stroke="#5fc4cb" stroke-width="3"/>
     <g stroke="#5fc4cb" stroke-opacity=".6" stroke-width="1.2">
-      <line x1="-18" y1="-12" x2="0" y2="-2"/><line x1="-18" y1="10" x2="0" y2="-2"/>
-      <line x1="0" y1="-2" x2="18" y2="-12"/><line x1="0" y1="-2" x2="18" y2="10"/>
-      <line x1="-18" y1="10" x2="18" y2="10"/>
+      <line x1="-18" y1="-12" x2="0" y2="-2"/><line x1="-18" y1="10" x2="0" y2="-2"/><line x1="0" y1="-2" x2="18" y2="-12"/><line x1="0" y1="-2" x2="18" y2="10"/><line x1="-18" y1="10" x2="18" y2="10"/>
     </g>
     <g fill="#7fd1d7">
       <circle cx="-18" cy="-12" r="4"/><circle cx="-18" cy="10" r="4"/>
@@ -304,118 +325,144 @@
     <text x="0" y="62" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#d5e3ef" letter-spacing="1">AI-EMS</text>
   </g>
 
-  <!-- battery with changing charge -->
-  <g>
-    <rect x="830" y="262" width="50" height="48" rx="5" fill="#1d4a6e" stroke="#5fc4cb" stroke-width="2"/>
-    <rect x="848" y="255" width="14" height="7" rx="2" fill="#5fc4cb"/>
-    <rect x="836" y="268" width="38" height="36" fill="#0e7c86">
-      <animate attributeName="height" values="10;36;10" dur="6s" repeatCount="indefinite"/>
-      <animate attributeName="y" values="294;268;294" dur="6s" repeatCount="indefinite"/>
-    </rect>
-  </g>
+  <!-- ===== battery ===== -->
+  <rect x="830" y="262" width="50" height="48" rx="5" fill="#1d4a6e" stroke="#5fc4cb" stroke-width="2"/>
+  <rect x="848" y="255" width="14" height="7" rx="2" fill="#5fc4cb"/>
+  <rect x="836" y="294" width="38" height="10" fill="#0e7c86">
+    <animate attributeName="height" values="10;36;10" keyTimes="0;.5;1" dur="24s" repeatCount="indefinite"/><animate attributeName="y" values="294;268;294" keyTimes="0;.5;1" dur="24s" repeatCount="indefinite"/>
+  </rect>
 
-  <!-- PORT ENERGY SYSTEM -->
-  <!-- port substation -->
+  <!-- ===== port energy system ===== -->
+  <rect x="985" y="262" width="34" height="48" rx="3" fill="#1d4a6e" stroke="#5fc4cb" stroke-opacity=".6"/>
+  <use href="#bolt" x="1002" y="286" fill="#f2b84b"/>
+  <rect x="920" y="268" width="18" height="42" rx="3" fill="#d5e3ef"/>
+  <rect x="923" y="273" width="12" height="9" fill="#0e7c86"><animate attributeName="fill" values="#0e7c86;#5fc4cb;#0e7c86" dur="1.6s" repeatCount="indefinite"/></rect>
+  <use href="#bolt" x="929" y="294" fill="#0f2a44"/>
+  <line x1="960" y1="310" x2="960" y2="168" stroke="#d5e3ef" stroke-width="3"/>
+  <rect x="950" y="162" width="20" height="7" fill="#d5e3ef"/>
+  <circle cx="960" cy="174" r="20" fill="url(#lampg)"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.47;.53;.97;1" dur="24s" repeatCount="indefinite"/></circle>
   <g>
-    <rect x="985" y="262" width="34" height="48" rx="3" fill="#1d4a6e" stroke="#5fc4cb" stroke-opacity=".6"/>
-    <use href="#bolt" x="1002" y="286" fill="#f2b84b"/>
-  </g>
-  <!-- charging station for electric terminal vehicles -->
-  <g>
-    <rect x="920" y="268" width="18" height="42" rx="3" fill="#d5e3ef"/>
-    <rect x="923" y="273" width="12" height="9" fill="#0e7c86">
-      <animate attributeName="fill" values="#0e7c86;#5fc4cb;#0e7c86" dur="1.6s" repeatCount="indefinite"/>
-    </rect>
-    <use href="#bolt" x="929" y="294" fill="#0f2a44"/>
-  </g>
-  <!-- lighting mast -->
-  <g>
-    <line x1="960" y1="310" x2="960" y2="168" stroke="#d5e3ef" stroke-width="3"/>
-    <rect x="950" y="162" width="20" height="7" fill="#d5e3ef"/>
-    <circle cx="960" cy="174" r="18" fill="url(#lampg)">
-      <animate attributeName="opacity" values=".5;1;.5" dur="3s" repeatCount="indefinite"/>
-    </circle>
-  </g>
-  <!-- refrigerated (reefer) containers with power plugs -->
-  <g>
-    <rect x="1030" y="286" width="36" height="24" fill="#d5e3ef"/><rect x="1068" y="286" width="36" height="24" fill="#0e7c86"/>
-    <rect x="1049" y="262" width="36" height="24" fill="#d5e3ef"/>
-    <g fill="#0f2a44" font-family="Segoe UI,Arial,sans-serif" font-size="10" text-anchor="middle">
-      <text x="1048" y="302">❄</text><text x="1067" y="278">❄</text>
-    </g>
+    <rect x="1030" y="286" width="36" height="24" fill="#d5e3ef"/><rect x="1068" y="286" width="36" height="24" fill="#0e7c86"/><rect x="1049" y="262" width="36" height="24" fill="#d5e3ef"/>
+    <g fill="#0f2a44" font-family="Segoe UI,Arial,sans-serif" font-size="10" text-anchor="middle"><text x="1048" y="302">❄</text><text x="1067" y="278">❄</text></g>
     <text x="1086" y="302" fill="#ffffff" font-family="Segoe UI,Arial,sans-serif" font-size="10" text-anchor="middle">❄</text>
     <path d="M1019 300 L1030 300 M1019 276 L1049 276" stroke="#f2b84b" stroke-width="1.5"/>
   </g>
-  <!-- electric terminal vehicle leaving the charger -->
   <g>
     <animateTransform attributeName="transform" type="translate" values="0 0;150 0;150 0;0 0;0 0" keyTimes="0;.4;.5;.9;1" dur="9s" repeatCount="indefinite"/>
-    <rect x="940" y="296" width="30" height="11" rx="2" fill="#f2b84b"/>
-    <rect x="943" y="288" width="12" height="9" fill="#f2b84b"/>
+    <rect x="940" y="296" width="30" height="11" rx="2" fill="#f2b84b"/><rect x="943" y="288" width="12" height="9" fill="#f2b84b"/>
     <circle cx="946" cy="308" r="3.5" fill="#0f2a44" stroke="#d5e3ef"/><circle cx="964" cy="308" r="3.5" fill="#0f2a44" stroke="#d5e3ef"/>
   </g>
-  <!-- quay crane -->
   <g stroke="#d5e3ef" stroke-width="5" fill="none">
-    <line x1="1110" y1="310" x2="1110" y2="150"/><line x1="1160" y1="310" x2="1160" y2="150"/>
-    <line x1="1110" y1="230" x2="1160" y2="230" stroke-width="3"/>
-    <line x1="1080" y1="150" x2="1390" y2="150" stroke-width="6"/>
-    <line x1="1135" y1="150" x2="1135" y2="105" stroke-width="4"/>
-    <line x1="1135" y1="105" x2="1390" y2="150" stroke-width="1.5"/>
-    <line x1="1135" y1="105" x2="1085" y2="150" stroke-width="1.5"/>
+    <line x1="1110" y1="310" x2="1110" y2="150"/><line x1="1160" y1="310" x2="1160" y2="150"/><line x1="1110" y1="230" x2="1160" y2="230" stroke-width="3"/>
+    <line x1="1080" y1="150" x2="1390" y2="150" stroke-width="6"/><line x1="1135" y1="150" x2="1135" y2="105" stroke-width="4"/>
+    <line x1="1135" y1="105" x2="1390" y2="150" stroke-width="1.5"/><line x1="1135" y1="105" x2="1085" y2="150" stroke-width="1.5"/>
   </g>
   <g>
     <animateTransform attributeName="transform" type="translate" values="0 0;120 0;120 0;0 0;0 0" keyTimes="0;.4;.55;.9;1" dur="8s" repeatCount="indefinite"/>
-    <rect x="1195" y="152" width="22" height="10" fill="#5fc4cb"/>
-    <line x1="1206" y1="162" x2="1206" y2="215" stroke="#d5e3ef" stroke-width="1.5"/>
-    <rect x="1191" y="215" width="30" height="16" fill="#c97b3a"/>
+    <rect x="1195" y="152" width="22" height="10" fill="#5fc4cb"/><line x1="1206" y1="162" x2="1206" y2="215" stroke="#d5e3ef" stroke-width="1.5"/><rect x="1191" y="215" width="30" height="16" fill="#c97b3a"/>
   </g>
-  <!-- shore power cabinet and cable to ship -->
-  <g>
-    <rect x="1162" y="278" width="14" height="32" rx="2" fill="#0e7c86" stroke="#5fc4cb"/>
-    <use href="#bolt" x="1169" y="292" fill="#ffffff"/>
-    <path id="p7" d="M1176 286 C 1192 266, 1210 266, 1222 284" fill="none" stroke="#f2b84b" stroke-width="2.5"/>
-  </g>
-  <!-- ship -->
+  <rect x="1162" y="278" width="14" height="32" rx="2" fill="#0e7c86" stroke="#5fc4cb"/>
+  <use href="#bolt" x="1169" y="292" fill="#ffffff"/>
+  <use href="#p7" fill="none" stroke="#f2b84b" stroke-width="2.5"/>
   <g>
     <animateTransform attributeName="transform" type="translate" values="0 0;0 3;0 0" dur="3.5s" repeatCount="indefinite"/>
     <polygon points="1205,300 1395,300 1380,330 1220,330" fill="#163a5c" stroke="#5fc4cb" stroke-opacity=".4"/>
-    <rect x="1235" y="278" width="30" height="22" fill="#3b6a8f"/><rect x="1267" y="278" width="30" height="22" fill="#0e7c86"/>
-    <rect x="1299" y="278" width="30" height="22" fill="#c97b3a"/><rect x="1251" y="256" width="30" height="22" fill="#0e7c86"/>
-    <rect x="1283" y="256" width="30" height="22" fill="#3b6a8f"/>
-    <rect x="1350" y="262" width="24" height="38" fill="#d5e3ef"/>
-    <rect x="1354" y="268" width="6" height="5" fill="#0f2a44"/><rect x="1364" y="268" width="6" height="5" fill="#0f2a44"/>
+    <rect x="1235" y="278" width="30" height="22" fill="#3b6a8f"/><rect x="1267" y="278" width="30" height="22" fill="#0e7c86"/><rect x="1299" y="278" width="30" height="22" fill="#c97b3a"/>
+    <rect x="1251" y="256" width="30" height="22" fill="#0e7c86"/><rect x="1283" y="256" width="30" height="22" fill="#3b6a8f"/>
+    <rect x="1350" y="262" width="24" height="38" fill="#d5e3ef"/><rect x="1354" y="268" width="6" height="5" fill="#0f2a44"/><rect x="1364" y="268" width="6" height="5" fill="#0f2a44"/>
   </g>
 
-  <!-- energy packets -->
+  <!-- ===== 1 ON: power line (electricity) along the ground ===== -->
   <g>
-    <circle r="5" fill="#7fd1d7"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#p0"/></animateMotion></circle>
-    <circle r="5" fill="#f2b84b"><animateMotion dur="3.4s" begin="-1.7s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p0"/></animateMotion></circle>
-    <circle r="5" fill="#f2b84b"><animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
-    <circle r="5" fill="#f2b84b"><animateMotion dur="3.6s" begin="-1.8s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
-    <circle r="5" fill="#7fd1d7"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
-    <circle r="5" fill="#7fd1d7"><animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
-    <circle r="4.5" fill="#f2b84b"><animateMotion dur="1.8s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p3"/></animateMotion></circle>
-    <circle r="5" fill="#7fd1d7"><animateMotion dur="2.6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p4"/></animateMotion></circle>
-    <circle r="5" fill="#f2b84b"><animateMotion dur="2.6s" begin="-1.3s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
-    <circle r="5" fill="#7fd1d7"><animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p5"/></animateMotion></circle>
-    <circle r="5" fill="#7fd1d7"><animateMotion dur="3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p6"/></animateMotion></circle>
-    <circle r="5" fill="#7fd1d7"><animateMotion dur="3s" begin="-1.5s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p6"/></animateMotion></circle>
-    <circle r="4" fill="#f2b84b"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#p7"/></animateMotion></circle>
-    <circle r="4" fill="#f2b84b"><animateMotion dur="1.4s" begin="-.7s" repeatCount="indefinite"><mpath href="#p7"/></animateMotion></circle>
+    <use href="#bus" stroke="#f2b84b" stroke-opacity=".55" stroke-width="2.5" fill="none"/>
+    <g stroke="#f2b84b" stroke-opacity=".55" stroke-width="2">
+      <line x1="80" y1="310" x2="80" y2="322"/><line x1="175" y1="310" x2="175" y2="322"/><line x1="354" y1="310" x2="354" y2="322"/>
+      <line x1="430" y1="310" x2="430" y2="322"/><line x1="510" y1="310" x2="510" y2="322"/><line x1="622" y1="310" x2="622" y2="322"/>
+      <line x1="855" y1="310" x2="855" y2="322"/><line x1="929" y1="310" x2="929" y2="322"/><line x1="1002" y1="310" x2="1002" y2="322"/><line x1="1169" y1="310" x2="1169" y2="322"/>
+    </g>
+    <g fill="#f2b84b">
+      <circle r="4.5"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#bus"/></animateMotion></circle>
+      <circle r="4.5"><animateMotion dur="9s" begin="-1.5s" repeatCount="indefinite"><mpath href="#bus"/></animateMotion></circle>
+      <circle r="4.5"><animateMotion dur="9s" begin="-3s" repeatCount="indefinite"><mpath href="#bus"/></animateMotion></circle>
+      <circle r="4.5"><animateMotion dur="9s" begin="-4.5s" repeatCount="indefinite"><mpath href="#bus"/></animateMotion></circle>
+      <circle r="4.5"><animateMotion dur="9s" begin="-6s" repeatCount="indefinite"><mpath href="#bus"/></animateMotion></circle>
+      <circle r="4.5"><animateMotion dur="9s" begin="-7.5s" repeatCount="indefinite"><mpath href="#bus"/></animateMotion></circle>
+      <circle r="4.5"><animateMotion dur="11s" begin="-2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#bus"/></animateMotion></circle>
+      <circle r="4.5"><animateMotion dur="11s" begin="-7s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#bus"/></animateMotion></circle>
+    </g>
+    <!-- data: measurements in (teal), control set-points out (white) -->
+    <g>
+      <circle r="3" fill="#7fd1d7"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#p0"/></animateMotion></circle>
+      <circle r="3" fill="#ffffff"><animateMotion dur="3s" begin="-1.5s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p0"/></animateMotion></circle>
+      <circle r="3" fill="#7fd1d7"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+      <circle r="3" fill="#ffffff"><animateMotion dur="3.4s" begin="-1.7s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p1"/></animateMotion></circle>
+      <circle r="3" fill="#7fd1d7"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+      <circle r="3" fill="#ffffff"><animateMotion dur="1.8s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p3"/></animateMotion></circle>
+      <circle r="3" fill="#7fd1d7"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+      <circle r="3" fill="#ffffff"><animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p4"/></animateMotion></circle>
+      <circle r="3" fill="#7fd1d7"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
+      <circle r="3" fill="#ffffff"><animateMotion dur="3s" begin="-1.5s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p6"/></animateMotion></circle>
+      <circle r="3" fill="#7fd1d7"><animateMotion dur="3s" begin="-.7s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion></circle>
+    </g>
   </g>
 
-  <!-- labels -->
+  <!-- ===== 1 OFF: original packets into the hub ===== -->
+  <!-- shore power packets (always) -->
+  <g fill="#f2b84b">
+    <circle r="4"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#p7"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="1.4s" begin="-.7s" repeatCount="indefinite"><mpath href="#p7"/></animateMotion></circle>
+  </g>
+
+  <!-- ===== 3. day-ahead price panel feeding the AI-EMS ===== -->
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <rect x="850" y="14" width="220" height="84" rx="6" fill="#0b2238" fill-opacity=".85" stroke="#5fc4cb" stroke-opacity=".35"/>
+    <text x="860" y="30" font-size="11" fill="#9fb6cc">Day-ahead price · reserve signals</text>
+    <rect x="993" y="36" width="59" height="52" fill="#5fc4cb" opacity=".12"/>
+    <text x="1022" y="47" font-size="9" fill="#7fd1d7" text-anchor="middle">boiler on</text>
+    <polyline points="860,62 876.7,42 893.3,54 910,64 926.7,60 943.3,52 960,40 976.7,50 993.3,72 1010,80 1026.7,82 1043.3,78 1060,62" fill="none" stroke="#f2b84b" stroke-width="2"/>
+    <line x1="860" y1="88" x2="1060" y2="88" stroke="#9fb6cc" stroke-opacity=".4"/>
+    <text x="860" y="96" font-size="8.5" fill="#9fb6cc">06</text><text x="954" y="96" font-size="8.5" fill="#9fb6cc">18</text><text x="1005" y="96" font-size="8.5" fill="#9fb6cc">00</text>
+    <line x1="860" y1="36" x2="860" y2="88" stroke="#ffffff" stroke-width="1.5" opacity=".8">
+      <animate attributeName="x1" values="860;1060" dur="24s" repeatCount="indefinite"/><animate attributeName="x2" values="860;1060" dur="24s" repeatCount="indefinite"/>
+    </line>
+    <use href="#mkt" fill="none" stroke="#f2b84b" stroke-opacity=".45" stroke-width="1.3" stroke-dasharray="2 5"/>
+    <circle r="3" fill="#f2b84b"><animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#mkt"/></animateMotion></circle>
+  </g>
+
+  <!-- ===== 4. false price signal blocked by the AI-EMS ===== -->
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <g>
+      <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.3;1" calcMode="linear"><mpath href="#atk"/></animateMotion>
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.03;.3;.34;1" dur="9s" repeatCount="indefinite"/>
+      <circle r="5" fill="#ff4d4d"/>
+      <text x="-10" y="-9" font-size="10" fill="#ff8a8a" text-anchor="end">false price</text>
+    </g>
+    <g transform="translate(676 150)">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.28;.31;.42;.48;1" dur="9s" repeatCount="indefinite"/>
+      <path d="M0 -13 L11 -9 L11 0 C11 7 6 12 0 14 C-6 12 -11 7 -11 0 L-11 -9 Z" fill="#0f2a44" stroke="#7fd1d7" stroke-width="2"/>
+      <path d="M-5 0 L-1 4 L6 -4" fill="none" stroke="#7fd1d7" stroke-width="2"/>
+      <text x="-16" y="4" font-size="10" fill="#7fd1d7" text-anchor="end">blocked</text>
+    </g>
+  </g>
+
+  <!-- ===== legend ===== -->
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="11" fill="#d5e3ef">
+    <rect x="1225" y="14" width="165" height="84" rx="6" fill="#0b2238" fill-opacity=".85" stroke="#5fc4cb" stroke-opacity=".35"/>
+    <circle cx="1240" cy="32" r="4.5" fill="#f2b84b"/><text x="1252" y="36">Electricity</text>
+    <g><circle cx="1240" cy="50" r="4.5" fill="#ff7a59"/><text x="1252" y="54">Heat (district heating)</text></g>
+    <circle cx="1240" cy="68" r="3" fill="#7fd1d7"/><circle cx="1248" cy="68" r="3" fill="#ffffff"/><text x="1256" y="72">Data and control</text>
+    <g><circle cx="1240" cy="86" r="4.5" fill="#ff4d4d"/><text x="1252" y="90">False data</text></g>
+  </g>
+
+  <!-- ===== labels ===== -->
   <g font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#9fb6cc" text-anchor="middle">
-    <text x="125" y="335">Homes and PV</text>
-    <text x="318" y="335">Power grid</text>
-    <text x="470" y="335">Wind</text>
-    <text x="622" y="335">Electric boiler</text>
-    <text x="855" y="335">Battery</text>
-    <text x="1012" y="335">Port loads: charging,</text>
-    <text x="1012" y="350">reefers, lighting</text>
-    <text x="1290" y="372">Crane and shore power</text>
+    <text x="125" y="370">Homes and PV</text><text x="318" y="370">Power grid</text><text x="470" y="370">Wind</text>
+    <text x="645" y="370">Electric boiler and storage</text><text x="855" y="370">Battery</text>
+    <text x="1012" y="370">Port loads</text><text x="1290" y="378">Crane and shore power</text>
   </g>
 </svg>
 </div>
+
 
 <!-- ============ ABOUT ============ -->
 <section id="about">
