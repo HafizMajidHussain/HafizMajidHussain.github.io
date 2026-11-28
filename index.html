@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hafiz Majid Hussain | Energy Management for Ports and Local Energy Systems</title>
+<meta name="description" content="Hafiz Majid Hussain, postdoctoral researcher at LUT University, Finland: packetized and multi-agent energy management, smart port energy systems, battery dispatch and flexibility markets.">
+<style>
+  :root{
+    --navy:#0f2a44; --navy-2:#163a5c; --teal:#0e7c86; --teal-light:#e6f3f4;
+    --ink:#1f2933; --muted:#5b6673; --line:#e3e8ee; --bg:#ffffff; --bg-alt:#f6f8fa;
+    --max:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.65;font-size:16.5px}
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* Navigation: the only place the name appears at the top */
+  nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-weight:700;color:var(--navy);letter-spacing:.2px}
+  .links a{color:var(--muted);margin-left:20px;font-size:15px}
+  .links a:hover{color:var(--navy);text-decoration:none}
+
+  /* Animated banner */
+  .banner{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);line-height:0}
+  .banner svg{width:100%;height:auto;display:block;max-height:420px}
+  @media (prefers-reduced-motion: reduce){ .banner svg *{animation:none!important} }
+
+  /* Sections */
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  section.alt{background:var(--bg-alt)}
+  h2{font-size:26px;color:var(--navy);margin-bottom:8px}
+  .rule{width:48px;height:3px;background:var(--teal);margin-bottom:28px;border-radius:2px}
+  h3{font-size:18px;color:var(--navy);margin-bottom:6px}
+  p+p{margin-top:12px}
+
+  /* About */
+  .about{display:grid;grid-template-columns:250px 1fr;gap:40px;align-items:start}
+  .profile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;text-align:center}
+  .photo{width:150px;height:150px;border-radius:50%;margin:0 auto 14px;background:#dfe7ee center/cover no-repeat;
+         display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+  .profile .name{font-weight:700;color:var(--navy);font-size:17px}
+  .profile .pos{color:var(--muted);font-size:14.5px;margin:4px 0 14px}
+  .profile .plinks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .chip{font-size:13.5px;padding:5px 11px;border:1px solid var(--line);border-radius:6px;color:var(--navy)}
+  .chip.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+  .chip:hover{text-decoration:none;border-color:var(--teal)}
+
+  /* Cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
+  .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--teal);background:var(--teal-light);
+       padding:2px 9px;border-radius:20px;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:15.5px}
+  .card .ev{margin-top:12px;font-size:13.5px;color:var(--ink);border-top:1px solid var(--line);padding-top:10px}
+
+
+  /* Research lines */
+  .rl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:22px}
+  .rl{background:#fff;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:24px;transition:box-shadow .2s,transform .2s}
+  .rl:hover{box-shadow:0 8px 24px rgba(15,42,68,.10);transform:translateY(-2px)}
+  .rl-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+  .rl-icon{flex:0 0 46px;height:46px;border-radius:10px;background:var(--navy);display:flex;align-items:center;justify-content:center}
+  .rl-icon svg{width:26px;height:26px;fill:none;stroke:#7fd1d7;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .rl-num{font-size:12.5px;font-weight:600;color:var(--teal);letter-spacing:.4px;text-transform:uppercase}
+  .rl h3{margin:2px 0 0;line-height:1.35}
+  .rl p{color:var(--muted);font-size:15.5px}
+  .rl-papers-h{margin-top:16px;font-size:12.5px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.6px}
+  .rl-papers{list-style:none;margin-top:6px}
+  .rl-papers li{padding:9px 0 9px 16px;border-top:1px solid var(--line);font-size:14.5px;position:relative;color:var(--ink)}
+  .rl-papers li:before{content:"";position:absolute;left:0;top:16px;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+  .rl-papers li a{color:var(--navy);font-weight:600}
+  .rl-papers li a:hover{color:var(--teal)}
+  .rl-papers li a:after{content:" \2197";color:var(--teal);font-weight:400}
+  .rl-papers span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+  @media (max-width:760px){ .rl-grid{grid-template-columns:1fr} }
+
+  /* Timeline */
+  .tl{position:relative;padding-left:26px}
+  .tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tl-item{position:relative;padding:0 0 26px}
+  .tl-item:before{content:"";position:absolute;left:-24px;top:7px;width:12px;height:12px;border-radius:50%;
+                  background:#fff;border:3px solid var(--teal)}
+  .tl-item.phd:before{border-color:var(--navy)}
+  .tl-yr{font-size:13.5px;font-weight:600;color:var(--teal)}
+  .tl-item.phd .tl-yr{color:var(--navy)}
+  .tl-item .fund{font-size:14px;color:var(--muted)}
+  .tl-item p{font-size:15.5px;margin-top:4px}
+  .group{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:6px 0 16px}
+
+
+  .dl{list-style:none;border-left:2px solid var(--line);margin-left:7px}
+  .dl li{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:7px 0 7px 18px;font-size:15px;position:relative}
+  .dl li:before{content:"";position:absolute;left:-6px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--navy)}
+  .dl-yr{font-size:13.5px;font-weight:600;color:var(--navy)}
+  @media (max-width:760px){ .dl li{grid-template-columns:1fr;gap:0} }
+
+  /* Publications */
+  .pub{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .pub:last-child{border-bottom:none}
+  .yr-badge{font-size:13px;font-weight:700;color:#fff;background:var(--navy);border-radius:6px;text-align:center;padding:4px 0;height:fit-content}
+  .yr-badge.new{background:var(--teal)}
+  .pub .t{font-weight:600;color:var(--navy)}
+  .pub .a{font-size:14.5px;color:var(--muted)}
+  .pub .v{font-size:14.5px;font-style:italic}
+  .pub .l a{font-size:13.5px;margin-right:12px}
+
+  /* Achievements */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:32px}
+  .stat{background:var(--navy);color:#fff;border-radius:10px;padding:20px}
+  .stat .n{font-size:30px;font-weight:700;color:#7fd1d7;line-height:1.1}
+  .stat .d{font-size:14px;color:#d5e3ef;margin-top:6px}
+  .ach .card h3{display:flex;align-items:center;gap:8px}
+  .ach ul{list-style:none}
+  .ach li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .ach li:last-child{border-bottom:none}
+
+
+  /* Beyond research */
+  .by-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .by{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;font-size:15px}
+  .by-icon{flex:0 0 36px;height:36px;border-radius:8px;background:var(--teal-light);display:flex;align-items:center;justify-content:center}
+  .by-icon svg{width:20px;height:20px;fill:none;stroke:var(--teal);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .by-h{font-size:12px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+  .by em{color:var(--navy);font-weight:600}
+  .by span{display:block;font-size:13.5px;color:var(--muted)}
+
+  /* Contact */
+  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .contact div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px}
+  .contact strong{display:block;color:var(--navy);margin-bottom:4px;font-size:13px;text-transform:uppercase;letter-spacing:.6px}
+
+  footer{padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
+
+  @media (max-width:760px){
+    .links{display:none}
+    .about{grid-template-columns:1fr}
+    .pub{grid-template-columns:1fr;gap:6px}
+    .yr-badge{width:64px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Hafiz Majid Hussain</div>
+    <div class="links">
+      <a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a>
+      <a href="#publications">Publications</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ ANIMATED BANNER (original SVG, no text about you) ============ -->
+<div class="banner">
+<svg viewBox="0 0 1400 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated illustration: a power grid, homes with solar panels, wind turbines, an electric boiler, a battery and a port with charging, refrigerated containers, lighting, a quay crane and shore power for a ship exchange energy packets through a central AI energy management hub.">
+  <defs>
+    <radialGradient id="hubg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5fc4cb" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#5fc4cb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lampg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f2b84b" stop-opacity=".6"/>
+      <stop offset="100%" stop-color="#f2b84b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" opacity=".07"/>
+    </pattern>
+    <path id="bolt" d="M2 -7 L-3 1 L0 1 L-2 7 L3 -1 L0 -1 Z"/>
+  </defs>
+
+  <rect width="1400" height="380" fill="url(#dots)"/>
+
+  <!-- sun -->
+  <g transform="translate(90 70)">
+    <circle r="22" fill="#f2b84b" opacity=".9"/>
+    <g stroke="#f2b84b" stroke-width="3" stroke-linecap="round" opacity=".7">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="40s" repeatCount="indefinite"/>
+      <line x1="0" y1="-32" x2="0" y2="-40"/><line x1="0" y1="32" x2="0" y2="40"/>
+      <line x1="-32" y1="0" x2="-40" y2="0"/><line x1="32" y1="0" x2="40" y2="0"/>
+      <line x1="23" y1="23" x2="28" y2="28"/><line x1="-23" y1="-23" x2="-28" y2="-28"/>
+      <line x1="23" y1="-23" x2="28" y2="-28"/><line x1="-23" y1="23" x2="-28" y2="28"/>
+    </g>
+  </g>
+
+  <!-- ground and sea -->
+  <rect x="0" y="310" width="1175" height="70" fill="#0b2238"/>
+  <line x1="0" y1="310" x2="1175" y2="310" stroke="#5fc4cb" stroke-opacity=".35" stroke-width="2"/>
+  <rect x="1175" y="318" width="225" height="62" fill="#0c3a5a"/>
+  <g stroke="#5fc4cb" stroke-opacity=".35" stroke-width="2" fill="none">
+    <path d="M1180 340 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0">
+      <animateTransform attributeName="transform" type="translate" values="0 0;-20 0;0 0" dur="4s" repeatCount="indefinite"/>
+    </path>
+    <path d="M1180 360 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0">
+      <animateTransform attributeName="transform" type="translate" values="-20 0;0 0;-20 0" dur="5s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- POWER GRID: transmission tower, lines to the left edge, substation transformer -->
+  <g stroke="#d5e3ef" fill="none">
+    <path d="M0 196 Q 120 214 252 178" stroke-width="1.5" opacity=".7"/>
+    <path d="M0 220 Q 120 238 258 203" stroke-width="1.5" opacity=".7"/>
+    <path d="M318 178 Q 336 205 352 252" stroke-width="1.5" opacity=".7"/>
+    <g stroke-width="2.5">
+      <line x1="268" y1="310" x2="281" y2="150"/><line x1="302" y1="310" x2="289" y2="150"/>
+      <line x1="281" y1="150" x2="285" y2="128"/><line x1="289" y1="150" x2="285" y2="128"/>
+      <line x1="250" y1="178" x2="320" y2="178"/><line x1="256" y1="203" x2="314" y2="203"/>
+    </g>
+    <g stroke-width="1.2" opacity=".8">
+      <line x1="270" y1="290" x2="300" y2="260"/><line x1="300" y1="290" x2="271" y2="260"/>
+      <line x1="272" y1="255" x2="298" y2="225"/><line x1="298" y1="255" x2="274" y2="225"/>
+      <line x1="275" y1="220" x2="295" y2="185"/><line x1="295" y1="220" x2="277" y2="185"/>
+    </g>
+  </g>
+  <g>
+    <rect x="334" y="252" width="40" height="58" rx="3" fill="#1d4a6e" stroke="#5fc4cb" stroke-opacity=".6"/>
+    <g stroke="#5fc4cb" stroke-opacity=".5" stroke-width="2">
+      <line x1="342" y1="262" x2="342" y2="300"/><line x1="350" y1="262" x2="350" y2="300"/>
+      <line x1="358" y1="262" x2="358" y2="300"/><line x1="366" y1="262" x2="366" y2="300"/>
+    </g>
+    <use href="#bolt" x="354" y="243" fill="#f2b84b"/>
+  </g>
+
+  <!-- energy links (drawn under the assets) -->
+  <g fill="none" stroke="#5fc4cb" stroke-opacity=".28" stroke-width="2" stroke-dasharray="6 6">
+    <path id="p0" d="M374 268 C 500 268, 610 215, 682 198"/>
+    <path id="p1" d="M150 238 C 330 238, 560 172, 682 176"/>
+    <path id="p2" d="M515 214 C 590 214, 650 200, 686 190"/>
+    <path id="p3" d="M622 236 C 640 215, 668 207, 692 207"/>
+    <path id="p4" d="M855 262 C 845 220, 790 205, 755 200"/>
+    <path id="p5" d="M1080 140 C 960 150, 830 178, 760 182"/>
+    <path id="p6" d="M1000 262 C 980 230, 900 196, 762 190"/>
+  </g>
+
+  <!-- homes with PV -->
+  <g>
+    <rect x="40" y="250" width="80" height="60" fill="#1d4a6e"/>
+    <polygon points="32,252 80,212 128,252" fill="#244f73"/>
+    <polygon points="58,236 82,216 106,236" fill="#0e7c86"/>
+    <rect x="70" y="280" width="18" height="30" fill="#0f2a44"/>
+    <rect x="140" y="262" width="70" height="48" fill="#1d4a6e"/>
+    <polygon points="133,264 175,230 217,264" fill="#244f73"/>
+    <polygon points="150,252 175,233 198,252" fill="#0e7c86"/>
+    <rect x="154" y="276" width="16" height="12" fill="#f2b84b" opacity=".8"/>
+    <rect x="182" y="276" width="16" height="12" fill="#f2b84b" opacity=".8"/>
+  </g>
+
+  <!-- wind turbines -->
+  <g>
+    <polygon points="424,310 430,140 436,310" fill="#d5e3ef"/>
+    <g transform="translate(430 140)">
+      <g fill="#ffffff">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5s" repeatCount="indefinite"/>
+        <path d="M0 0 L-4 -58 L0 -62 L4 -58 Z"/>
+        <path d="M0 0 L-4 -58 L0 -62 L4 -58 Z" transform="rotate(120)"/>
+        <path d="M0 0 L-4 -58 L0 -62 L4 -58 Z" transform="rotate(240)"/>
+      </g>
+      <circle r="5" fill="#5fc4cb"/>
+    </g>
+    <polygon points="505,310 510,175 515,310" fill="#d5e3ef"/>
+    <g transform="translate(510 175)">
+      <g fill="#ffffff">
+        <animateTransform attributeName="transform" type="rotate" from="60" to="420" dur="6.5s" repeatCount="indefinite"/>
+        <path d="M0 0 L-3.5 -46 L0 -50 L3.5 -46 Z"/>
+        <path d="M0 0 L-3.5 -46 L0 -50 L3.5 -46 Z" transform="rotate(120)"/>
+        <path d="M0 0 L-3.5 -46 L0 -50 L3.5 -46 Z" transform="rotate(240)"/>
+      </g>
+      <circle r="4" fill="#5fc4cb"/>
+    </g>
+  </g>
+
+  <!-- electric boiler with heat -->
+  <g>
+    <rect x="600" y="240" width="44" height="70" rx="20" fill="#1d4a6e" stroke="#5fc4cb" stroke-opacity=".5"/>
+    <rect x="610" y="262" width="24" height="6" fill="#f2b84b"/>
+    <g stroke="#f2b84b" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8">
+      <path d="M612 232 q-6 -8 0 -16 q6 -8 0 -16"><animate attributeName="opacity" values="0;1;0" dur="2.4s" repeatCount="indefinite"/></path>
+      <path d="M632 232 q-6 -8 0 -16 q6 -8 0 -16"><animate attributeName="opacity" values="1;0;1" dur="2.4s" repeatCount="indefinite"/></path>
+    </g>
+  </g>
+
+  <!-- AI energy management hub -->
+  <g transform="translate(720 185)">
+    <circle r="70" fill="url(#hubg)">
+      <animate attributeName="r" values="58;76;58" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="40" fill="#0f2a44" stroke="#5fc4cb" stroke-width="3"/>
+    <g stroke="#5fc4cb" stroke-opacity=".6" stroke-width="1.2">
+      <line x1="-18" y1="-12" x2="0" y2="-2"/><line x1="-18" y1="10" x2="0" y2="-2"/>
+      <line x1="0" y1="-2" x2="18" y2="-12"/><line x1="0" y1="-2" x2="18" y2="10"/>
+      <line x1="-18" y1="10" x2="18" y2="10"/>
+    </g>
+    <g fill="#7fd1d7">
+      <circle cx="-18" cy="-12" r="4"/><circle cx="-18" cy="10" r="4"/>
+      <circle cx="0" cy="-2" r="5"><animate attributeName="fill" values="#7fd1d7;#f2b84b;#7fd1d7" dur="2s" repeatCount="indefinite"/></circle>
+      <circle cx="18" cy="-12" r="4"/><circle cx="18" cy="10" r="4"/>
+    </g>
+    <text x="0" y="62" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#d5e3ef" letter-spacing="1">AI-EMS</text>
+  </g>
+
+  <!-- battery with changing charge -->
+  <g>
+    <rect x="830" y="262" width="50" height="48" rx="5" fill="#1d4a6e" stroke="#5fc4cb" stroke-width="2"/>
+    <rect x="848" y="255" width="14" height="7" rx="2" fill="#5fc4cb"/>
+    <rect x="836" y="268" width="38" height="36" fill="#0e7c86">
+      <animate attributeName="height" values="10;36;10" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="294;268;294" dur="6s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- PORT ENERGY SYSTEM -->
+  <!-- port substation -->
+  <g>
+    <rect x="985" y="262" width="34" height="48" rx="3" fill="#1d4a6e" stroke="#5fc4cb" stroke-opacity=".6"/>
+    <use href="#bolt" x="1002" y="286" fill="#f2b84b"/>
+  </g>
+  <!-- charging station for electric terminal vehicles -->
+  <g>
+    <rect x="920" y="268" width="18" height="42" rx="3" fill="#d5e3ef"/>
+    <rect x="923" y="273" width="12" height="9" fill="#0e7c86">
+      <animate attributeName="fill" values="#0e7c86;#5fc4cb;#0e7c86" dur="1.6s" repeatCount="indefinite"/>
+    </rect>
+    <use href="#bolt" x="929" y="294" fill="#0f2a44"/>
+  </g>
+  <!-- lighting mast -->
+  <g>
+    <line x1="960" y1="310" x2="960" y2="168" stroke="#d5e3ef" stroke-width="3"/>
+    <rect x="950" y="162" width="20" height="7" fill="#d5e3ef"/>
+    <circle cx="960" cy="174" r="18" fill="url(#lampg)">
+      <animate attributeName="opacity" values=".5;1;.5" dur="3s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <!-- refrigerated (reefer) containers with power plugs -->
+  <g>
+    <rect x="1030" y="286" width="36" height="24" fill="#d5e3ef"/><rect x="1068" y="286" width="36" height="24" fill="#0e7c86"/>
+    <rect x="1049" y="262" width="36" height="24" fill="#d5e3ef"/>
+    <g fill="#0f2a44" font-family="Segoe UI,Arial,sans-serif" font-size="10" text-anchor="middle">
+      <text x="1048" y="302">❄</text><text x="1067" y="278">❄</text>
+    </g>
+    <text x="1086" y="302" fill="#ffffff" font-family="Segoe UI,Arial,sans-serif" font-size="10" text-anchor="middle">❄</text>
+    <path d="M1019 300 L1030 300 M1019 276 L1049 276" stroke="#f2b84b" stroke-width="1.5"/>
+  </g>
+  <!-- electric terminal vehicle leaving the charger -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;150 0;150 0;0 0;0 0" keyTimes="0;.4;.5;.9;1" dur="9s" repeatCount="indefinite"/>
+    <rect x="940" y="296" width="30" height="11" rx="2" fill="#f2b84b"/>
+    <rect x="943" y="288" width="12" height="9" fill="#f2b84b"/>
+    <circle cx="946" cy="308" r="3.5" fill="#0f2a44" stroke="#d5e3ef"/><circle cx="964" cy="308" r="3.5" fill="#0f2a44" stroke="#d5e3ef"/>
+  </g>
+  <!-- quay crane -->
+  <g stroke="#d5e3ef" stroke-width="5" fill="none">
+    <line x1="1110" y1="310" x2="1110" y2="150"/><line x1="1160" y1="310" x2="1160" y2="150"/>
+    <line x1="1110" y1="230" x2="1160" y2="230" stroke-width="3"/>
+    <line x1="1080" y1="150" x2="1390" y2="150" stroke-width="6"/>
+    <line x1="1135" y1="150" x2="1135" y2="105" stroke-width="4"/>
+    <line x1="1135" y1="105" x2="1390" y2="150" stroke-width="1.5"/>
+    <line x1="1135" y1="105" x2="1085" y2="150" stroke-width="1.5"/>
+  </g>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;120 0;120 0;0 0;0 0" keyTimes="0;.4;.55;.9;1" dur="8s" repeatCount="indefinite"/>
+    <rect x="1195" y="152" width="22" height="10" fill="#5fc4cb"/>
+    <line x1="1206" y1="162" x2="1206" y2="215" stroke="#d5e3ef" stroke-width="1.5"/>
+    <rect x="1191" y="215" width="30" height="16" fill="#c97b3a"/>
+  </g>
+  <!-- shore power cabinet and cable to ship -->
+  <g>
+    <rect x="1162" y="278" width="14" height="32" rx="2" fill="#0e7c86" stroke="#5fc4cb"/>
+    <use href="#bolt" x="1169" y="292" fill="#ffffff"/>
+    <path id="p7" d="M1176 286 C 1192 266, 1210 266, 1222 284" fill="none" stroke="#f2b84b" stroke-width="2.5"/>
+  </g>
+  <!-- ship -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 3;0 0" dur="3.5s" repeatCount="indefinite"/>
+    <polygon points="1205,300 1395,300 1380,330 1220,330" fill="#163a5c" stroke="#5fc4cb" stroke-opacity=".4"/>
+    <rect x="1235" y="278" width="30" height="22" fill="#3b6a8f"/><rect x="1267" y="278" width="30" height="22" fill="#0e7c86"/>
+    <rect x="1299" y="278" width="30" height="22" fill="#c97b3a"/><rect x="1251" y="256" width="30" height="22" fill="#0e7c86"/>
+    <rect x="1283" y="256" width="30" height="22" fill="#3b6a8f"/>
+    <rect x="1350" y="262" width="24" height="38" fill="#d5e3ef"/>
+    <rect x="1354" y="268" width="6" height="5" fill="#0f2a44"/><rect x="1364" y="268" width="6" height="5" fill="#0f2a44"/>
+  </g>
+
+  <!-- energy packets -->
+  <g>
+    <circle r="5" fill="#7fd1d7"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#p0"/></animateMotion></circle>
+    <circle r="5" fill="#f2b84b"><animateMotion dur="3.4s" begin="-1.7s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p0"/></animateMotion></circle>
+    <circle r="5" fill="#f2b84b"><animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+    <circle r="5" fill="#f2b84b"><animateMotion dur="3.6s" begin="-1.8s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+    <circle r="5" fill="#7fd1d7"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+    <circle r="5" fill="#7fd1d7"><animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+    <circle r="4.5" fill="#f2b84b"><animateMotion dur="1.8s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p3"/></animateMotion></circle>
+    <circle r="5" fill="#7fd1d7"><animateMotion dur="2.6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p4"/></animateMotion></circle>
+    <circle r="5" fill="#f2b84b"><animateMotion dur="2.6s" begin="-1.3s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+    <circle r="5" fill="#7fd1d7"><animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p5"/></animateMotion></circle>
+    <circle r="5" fill="#7fd1d7"><animateMotion dur="3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p6"/></animateMotion></circle>
+    <circle r="5" fill="#7fd1d7"><animateMotion dur="3s" begin="-1.5s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p6"/></animateMotion></circle>
+    <circle r="4" fill="#f2b84b"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#p7"/></animateMotion></circle>
+    <circle r="4" fill="#f2b84b"><animateMotion dur="1.4s" begin="-.7s" repeatCount="indefinite"><mpath href="#p7"/></animateMotion></circle>
+  </g>
+
+  <!-- labels -->
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#9fb6cc" text-anchor="middle">
+    <text x="125" y="335">Homes and PV</text>
+    <text x="318" y="335">Power grid</text>
+    <text x="470" y="335">Wind</text>
+    <text x="622" y="335">Electric boiler</text>
+    <text x="855" y="335">Battery</text>
+    <text x="1012" y="335">Port loads: charging,</text>
+    <text x="1012" y="350">reefers, lighting</text>
+    <text x="1290" y="372">Crane and shore power</text>
+  </g>
+</svg>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap about">
+    <div class="profile">
+      <!-- PHOTO: upload photo.jpg to the repository, then replace the div below with:
+           <div class="photo" style="background-image:url('photo.jpg')"></div> -->
+      <div class="photo" style="background-image:url('photo.jpg')"></div>
+      <div class="name">Hafiz Majid Hussain, D.Sc. (Tech.)</div>
+      <div class="pos">Postdoctoral Researcher<br>LUT University, Finland</div>
+      <div class="plinks">
+        <a class="chip primary" href="cv.pdf">CV</a>
+        <a class="chip" href="https://scholar.google.com/citations?user=6rwHiIsAAAAJ&hl=en">Scholar</a>
+        <a class="chip" href="https://github.com/HafizMajidHussain">GitHub</a>
+        <a class="chip" href="mailto:majid.hussain@lut.fi">Email</a>
+      </div>
+    </div>
+    <div>
+      <h2>About</h2><div class="rule"></div>
+      <p>I am a postdoctoral researcher at the LUT School of Energy Systems, LUT University, Finland. I lead the work package on AI-based control of electric boilers for flexibility markets. There, I develop reinforcement learning control for electric boilers with thermal storage in a district heating network, so that heat producers can respond to day-ahead electricity prices and offer flexibility to Fingrid's reserve markets. Before this, I led the smart-port task of the EU co-financed <em>Smart Grid and Energy Community Pilot in Mussalo, Kotka</em>. I also serve as an academic advisor for bachelor's students.</p>
+      <p>My research aims to make energy systems cognitive: able to forecast, optimise and coordinate their own operation, while staying transparent to their operators and resilient to cyberattacks and false data. I began with residential users, developing packetized energy management, in which energy is scheduled in discrete packets through energy routers using heuristic and multi-agent algorithms. I then moved to commercial scale, comparing mixed-integer optimisation, model predictive control and reinforcement learning for battery dispatch with an industrial partner. In the Mussalo pilot, I brought this work to ports: with the Port of HaminaKotka, I studied how digital technologies, smart energy systems and cybersecurity can make port operations and logistics more sustainable.</p>
+      <p>My background combines electrical engineering and computing. I received my D.Sc. (Tech.) from LUT University in 2023, with the dissertation <a href="https://lutpub.lut.fi/handle/10024/165687"><em>Heuristic-Based Packetized Energy Management for Residential Electricity Demand</em></a>, and my M.Sc. (2017) and B.Sc. (2014) in electrical engineering.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESEARCH LINES ============ -->
+<section id="research" class="alt">
+  <div class="wrap">
+    <h2>Research lines</h2><div class="rule"></div>
+    <div class="rl-grid">
+
+      <article class="rl">
+        <div class="rl-head">
+          <div class="rl-icon"><svg viewBox="0 0 24 24"><rect x="3" y="10" width="5" height="5" rx="1"/><rect x="16" y="10" width="5" height="5" rx="1"/><path d="M8 12.5h8M12 6v13"/><circle cx="12" cy="5" r="2"/><circle cx="12" cy="20" r="2"/></svg></div>
+          <div><div class="rl-num">01 · Since 2019</div><h3>Packetized energy management and the Energy Internet</h3></div>
+        </div>
+        <p>Scheduling energy as discrete packets routed between homes, storage and the grid through energy routers, so that residential energy systems can be managed like a communication network.</p>
+        <div class="rl-papers-h">Key papers</div>
+        <ul class="rl-papers">
+          <li><a href="https://doi.org/10.1109/ACCESS.2020.3029251">What is Energy Internet? Concepts, technologies, and future directions</a><span>IEEE Access · 2020</span></li>
+          <li><a href="https://lutpub.lut.fi/handle/10024/165687">Heuristic-based packetized energy management for residential electricity demand</a><span>Doctoral dissertation · 2023</span></li>
+          <li><a href="https://doi.org/10.1109/JSYST.2022.3208414">Benchmarking of heuristic algorithms for energy router-based packetized energy management in smart homes</a><span>IEEE Systems Journal · 2023</span></li>
+        </ul>
+      </article>
+
+      <article class="rl">
+        <div class="rl-head">
+          <div class="rl-icon"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6"/><circle cx="9" cy="11" r="1.6"/></svg></div>
+          <div><div class="rl-num">02 · Optimisation and control</div><h3>Heuristic, multi-agent and learning-based optimisation of flexible assets</h3></div>
+        </div>
+        <p>Metaheuristics and multi-agent coordination for many distributed assets, and MILP, model predictive control and reinforcement learning for batteries and electric boilers with thermal storage in district heating, under day-ahead prices and reserve markets.</p>
+        <div class="rl-papers-h">Key papers</div>
+        <ul class="rl-papers">
+          <li><a href="https://doi.org/10.1109/ISGTEUROPE62998.2024.10863570">Crossover-BPSO driven multi-agent technology for managing local energy systems</a><span>IEEE ISGT Europe · 2024</span></li>
+          <li><a href="https://arxiv.org/abs/2609.14776">Comparative evaluation of MILP, MPC, and reinforcement learning for commercial battery dispatch</a><span>IEEE RTSI · 2026</span></li>
+          <li><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4879861">Rexcon algorithm for multi-agent resource allocation in local energy systems</a><span>SSRN preprint</span></li>
+        </ul>
+      </article>
+
+      <article class="rl">
+        <div class="rl-head">
+          <div class="rl-icon"><svg viewBox="0 0 24 24"><path d="M3 17h18l-2 4H5z"/><rect x="6" y="12" width="4" height="5"/><rect x="10" y="12" width="4" height="5"/><path d="M16 17V4M16 4h6M16 4l-5 3"/></svg></div>
+          <div><div class="rl-num">03 · Current focus</div><h3>Smart port energy systems</h3></div>
+        </div>
+        <p>Digital technologies for electrified ports: energy management of port loads and fleets, emission-aware scheduling of container-handling vehicles, and a cognitive energy management framework, developed with the Port of HaminaKotka.</p>
+        <div class="rl-papers-h">Key papers</div>
+        <ul class="rl-papers">
+          <li><a href="https://arxiv.org/abs/2610.05963">Emission-aware optimization of container handling vehicles: A HaminaKotka port case study</a><span>IEEE RTSI · 2026</span></li>
+          <li><a href="https://arxiv.org/abs/2608.24284">Cognitive energy management: Concept, framework, and demonstration in smart port energy systems</a><span>IEEE RTSI · 2026</span></li>
+          <li><a href="https://lutpub.lut.fi/handle/10024/172240">Digital technologies at the Port of HaminaKotka</a><span>LUT research report · 2026</span></li>
+        </ul>
+      </article>
+
+      <article class="rl">
+        <div class="rl-head">
+          <div class="rl-icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <div><div class="rl-num">04 · Resilience</div><h3>Cyber-resilient energy management</h3></div>
+        </div>
+        <p>How energy management algorithms behave when prices or data are manipulated, from cyberattacks on home energy management to false price signals that distort the load and forecasts of electric boilers.</p>
+        <div class="rl-papers-h">Key papers</div>
+        <ul class="rl-papers">
+          <li><a href="https://arxiv.org/abs/2109.11627">Home energy management systems: Operation and resilience of heuristics against cyberattacks</a><span>IEEE SMC Magazine · 2022</span></li>
+          <li>Impact of false electricity price signals on electric boiler load and price forecasting: A Finnish case study<span>IEEE RTSI · 2026</span></li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2><div class="rule"></div>
+
+    <div class="group">Postdoctoral (2023 – )</div>
+    <div class="tl">
+      <div class="tl-item"><div class="tl-yr">2026 – 2027 · Work package leader</div>
+        <h3>Flexible electric boilers as part of the energy system of the future</h3>
+        <div class="fund">Regional Council of South Karelia, EU co-financed (ERDF)</div>
+        <p>I lead WP4: AI-based control of electric boilers with thermal storage for flexibility markets.</p></div>
+      <div class="tl-item"><div class="tl-yr">2024 – 2026 · Task 1.4 leader</div>
+        <h3>Smart Grid and Energy Community Pilot in Mussalo, Kotka</h3>
+        <div class="fund">EU co-financed regional pilot, with the Port of HaminaKotka</div>
+        <p>I led the smart-port energy systems analysis and simulation task with the Port of HaminaKotka. <a href="https://lutpub.lut.fi/handle/10024/172240">Project report (LUTPub)</a></p></div>
+      <div class="tl-item"><div class="tl-yr">2023 · Visiting researcher</div>
+        <h3>COALESCE: community energy networks, Clean Watts (Portugal)</h3>
+        <div class="fund">Horizon Europe MSCA Staff Exchanges</div>
+        <p>Energy management for community energy networks with an industrial partner.</p></div>
+    </div>
+
+    <div class="group" style="margin-top:10px">Doctoral period (2019 – 2023)</div>
+    <ul class="dl">
+      <li><span class="dl-yr">2019 – 2024</span><span><strong>EnergyNet</strong>: the Energy Internet as an IoT-based cyber-physical system (Research Council of Finland). Main project of my doctoral work.</span></li>
+      <li><span class="dl-yr">2019 – 2023</span><span><strong>FIREMAN</strong>: rare-event detection with machine learning and IoT (CHIST-ERA)</span></li>
+      <li><span class="dl-yr">2018 – 2021</span><span><strong>EEIoT</strong>: energy-efficient IoT deployment (Research Council of Finland)</span></li>
+      <li><span class="dl-yr">2022 – 2023</span><span><strong>Next-uGrid</strong>: Finnish and Baltic electricity markets (Nordic Energy Research)</span></li>
+      <li><span class="dl-yr">2022</span><span><strong>ERIGrid 2.0</strong> visit to NTUA, Greece: real-time simulation and hardware-in-the-loop testing with RTDS</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ RECENT PUBLICATIONS ============ -->
+<section id="publications" class="alt">
+  <div class="wrap">
+    <h2>Recent publications</h2><div class="rule"></div>
+    <p style="margin-bottom:12px;color:var(--muted)">Published or presented in 2026–2027, newest first. Full list on <a href="https://scholar.google.com/citations?user=6rwHiIsAAAAJ&hl=en">Google Scholar</a>.</p>
+
+    <div class="pub"><div class="yr-badge new">2027</div><div>
+      <div class="t">Study of optimum photovoltaic energy ingress in conventional grid system without compromising stability margins</div>
+      <div class="a">W. Rafi, A. Gulraiz, S. H. Zaidi, B. M. Khan, <strong>H. M. Hussain</strong></div>
+      <div class="v">Electric Power Systems Research, vol. 265, 114346</div></div></div>
+
+    <div class="pub"><div class="yr-badge new">2026</div><div>
+      <div class="t">Emission-aware optimization of container handling vehicles: A HaminaKotka port case study</div>
+      <div class="a"><strong>H. M. Hussain</strong>, J. Haakana</div>
+      <div class="v">IEEE RTSI 2026</div>
+      <div class="l"><a href="https://arxiv.org/abs/2610.05963">arXiv</a></div></div></div>
+
+    <div class="pub"><div class="yr-badge new">2026</div><div>
+      <div class="t">Cognitive energy management: Concept, framework, and demonstration in smart port energy systems</div>
+      <div class="a"><strong>H. M. Hussain</strong>, W. Samar, J. Haakana</div>
+      <div class="v">IEEE RTSI 2026</div>
+      <div class="l"><a href="https://arxiv.org/abs/2608.24284">arXiv</a></div></div></div>
+
+    <div class="pub"><div class="yr-badge new">2026</div><div>
+      <div class="t">Comparative evaluation of MILP, MPC, and reinforcement learning for commercial battery dispatch under time-of-use tariffs</div>
+      <div class="a"><strong>H. M. Hussain</strong>, W. Samar, L. Klein, P. H. J. Nardelli</div>
+      <div class="v">IEEE RTSI 2026</div>
+      <div class="l"><a href="https://arxiv.org/abs/2609.14776">arXiv</a></div></div></div>
+
+    <div class="pub"><div class="yr-badge new">2026</div><div>
+      <div class="t">Data-driven battery scheduling for smart homes using hybrid electricity price forecasting</div>
+      <div class="a">W. Samar, <strong>H. M. Hussain</strong>, P. H. J. Nardelli</div>
+      <div class="v">IEEE RTSI 2026</div></div></div>
+
+    <div class="pub"><div class="yr-badge new">2026</div><div>
+      <div class="t">Impact of false electricity price signals on electric boiler load and price forecasting: A Finnish case study</div>
+      <div class="a">W. Samar, <strong>H. M. Hussain</strong>, P. H. J. Nardelli</div>
+      <div class="v">IEEE RTSI 2026</div></div></div>
+
+    <div class="pub"><div class="yr-badge new">2026</div><div>
+      <div class="t">Digital technologies at the Port of HaminaKotka: Smart energy systems, cybersecurity, and sustainable logistics</div>
+      <div class="a"><strong>H. M. Hussain</strong>, J. Haakana, P. Nardelli, P. Kauranen</div>
+      <div class="v">LUT School of Energy Systems, Research Report 197</div>
+      <div class="l"><a href="https://lutpub.lut.fi/handle/10024/172240">LUTPub</a></div></div></div></div></div></div>
+  </div>
+</section>
+
+<!-- ============ ACHIEVEMENTS ============ -->
+<section id="achievements">
+  <div class="wrap ach">
+    <h2>Achievements</h2><div class="rule"></div>
+    <div class="grid">
+      <div class="card"><h3>Leadership and funding</h3><ul>
+        <li>Work package 4 leader, electric boiler project (2026 – 2027)</li>
+        <li>Task 1.4 leader, Mussalo smart grid pilot, working with the Port of HaminaKotka (2024 – 2026)</li>
+        <li>LUT Research Foundation grant<!-- TODO: add year and purpose --></li>
+        <li>Competitive mobility: ERIGrid 2.0 transnational access (NTUA, 2022); MSCA COALESCE secondment (Clean Watts, 2023)</li>
+      </ul></div>
+      <div class="card"><h3>Scientific community</h3><ul>
+        <li>Session chair, IEEE RTSI 2026 (<em>Digitalisation, ICT and Cybersecurity in Energy Infrastructure</em>)</li>
+        <li>Session chair, IEEE PES ISGT Europe 2024 (<em>Demand Response</em>)</li>
+        <li>Technical programme committee, IEEE ISC2 2021</li>
+        <li>About 30 reviews for IEEE Access, Applied Energy, Energy, Energies and others</li>
+      </ul></div>
+      <div class="card"><h3>Teaching, outreach and open science</h3><ul>
+        <li>Certificate for Teaching Skills (23 ECTS), LUT / TAMK, 2024</li>
+        <li><em>Energy Internet</em> course (3 ECTS, ~50 students): designed its open GitHub course platform</li>
+        <li>Research featured in <a href="https://www.lut.fi/en/news/energy-internet-can-eliminate-energy-poverty-and-harmful-emissions">LUT news</a> and <em>Rakennustekniikka</em> magazine (2023)</li>
+        <li>Invited lectures, DHA Suffa University and MiTE, Pakistan</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BEYOND RESEARCH ============ -->
+<section id="beyond" class="alt">
+  <div class="wrap">
+    <h2>Beyond research</h2><div class="rule"></div>
+    <div class="by-grid">
+      <div class="by"><div class="by-icon"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg></div>
+        <div><div class="by-h">Reading: academic</div><em>Cyber-Physical Power Systems State Estimation</em><span>A. Bretas et al.</span></div></div>
+      <div class="by"><div class="by-icon"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5z"/><path d="M12 6v14"/></svg></div>
+        <div><div class="by-h">Reading: outside academia</div><em>Atomic Habits</em><span>James Clear</span></div></div>
+      <div class="by"><div class="by-icon"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M6 10v5c3 2.5 9 2.5 12 0v-5"/></svg></div>
+        <div><div class="by-h">Currently learning</div>Deepening my understanding of reinforcement learning</div></div>
+      <div class="by"><div class="by-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="5"/><path d="M12.5 12.5L20 20"/><circle cx="18" cy="5" r="1.5"/></svg></div>
+        <div><div class="by-h">Sports</div>Squash and badminton</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2><div class="rule"></div>
+    <div class="contact">
+      <div><strong>Email</strong><a href="mailto:majid.hussain@lut.fi">majid.hussain@lut.fi</a></div>
+      <div><strong>Address</strong>LUT School of Energy Systems<br>Yliopistonkatu 34, 53850 Lappeenranta, Finland</div>
+      <div><strong>Profiles</strong><a href="https://scholar.google.com/citations?user=6rwHiIsAAAAJ&hl=en">Google Scholar</a> · <a href="https://github.com/HafizMajidHussain">GitHub</a> · <a href="https://lut.fi/en/profiles/majid-hussain">LUT profile</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Hafiz Majid Hussain · Last updated November 2026</footer>
+
+</body>
+</html>
