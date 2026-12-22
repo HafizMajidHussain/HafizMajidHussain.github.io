@@ -28,7 +28,9 @@
 
   /* Animated banner */
   .banner{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);line-height:0}
-  .banner svg{width:100%;height:auto;display:block;max-height:420px}
+  .banner{background:linear-gradient(180deg,#0f2a44 0%,#163a5c 80.4%,#0b2238 80.4%,#0b2238 100%)}
+  .banner svg{width:100%;height:auto;display:block;max-height:300px}
+  @media (max-width:700px){ .banner .hide-sm{display:none} }
   @media (prefers-reduced-motion: reduce){ .banner svg *{animation:none!important} }
 
   /* Sections */
@@ -60,25 +62,24 @@
   .card .ev{margin-top:12px;font-size:13.5px;color:var(--ink);border-top:1px solid var(--line);padding-top:10px}
 
 
-  /* Research lines */
-  .rl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:22px}
-  .rl{background:#fff;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:24px;transition:box-shadow .2s,transform .2s}
-  .rl:hover{box-shadow:0 8px 24px rgba(15,42,68,.10);transform:translateY(-2px)}
-  .rl-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
-  .rl-icon{flex:0 0 46px;height:46px;border-radius:10px;background:var(--navy);display:flex;align-items:center;justify-content:center}
-  .rl-icon svg{width:26px;height:26px;fill:none;stroke:#7fd1d7;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-  .rl-num{font-size:12.5px;font-weight:600;color:var(--teal);letter-spacing:.4px;text-transform:uppercase}
-  .rl h3{margin:2px 0 0;line-height:1.35}
-  .rl p{color:var(--muted);font-size:15.5px}
-  .rl-papers-h{margin-top:16px;font-size:12.5px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.6px}
-  .rl-papers{list-style:none;margin-top:6px}
-  .rl-papers li{padding:9px 0 9px 16px;border-top:1px solid var(--line);font-size:14.5px;position:relative;color:var(--ink)}
-  .rl-papers li:before{content:"";position:absolute;left:0;top:16px;width:6px;height:6px;border-radius:50%;background:var(--teal)}
-  .rl-papers li a{color:var(--navy);font-weight:600}
-  .rl-papers li a:hover{color:var(--teal)}
-  .rl-papers li a:after{content:" \2197";color:var(--teal);font-weight:400}
-  .rl-papers span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
-  @media (max-width:760px){ .rl-grid{grid-template-columns:1fr} }
+  /* Research lines: topic selector */
+/* C */
+.oc-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.oc-tab{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;background:none;border:none;border-bottom:3px solid var(--line);padding:10px 6px 14px;cursor:pointer;color:var(--muted)}
+.oc-tab small{display:block;font-size:11px;font-weight:700;color:var(--teal);letter-spacing:.6px}
+.oc-tab span:last-child{font-size:15px;font-weight:600;line-height:1.3}
+.oc-tab.on{border-bottom-color:var(--teal);color:var(--navy)}
+.oc-tab:hover{color:var(--navy)}
+.oc-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.oc-tab.on .oc-ic svg{stroke:var(--teal)}
+.oc-panel{display:none;grid-template-columns:1fr 1.2fr;gap:32px;padding-top:22px}
+.oc-panel.on{display:grid}
+.oc-panel p{font-size:15.5px;color:var(--ink);line-height:1.65}
+.oc-p{font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.oc-p a{color:var(--navy);font-weight:600} .oc-p a:after{content:" \2197";color:var(--teal)}
+.oc-p em{display:block;font-style:normal;font-size:12px;color:var(--muted)}
+.nolink{color:var(--ink)}
+@media (max-width:900px){.oc-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.oc-panel{grid-template-columns:1fr}}
 
   /* Timeline */
   .tl{position:relative;padding-left:26px}
@@ -100,15 +101,26 @@
   .dl-yr{font-size:13.5px;font-weight:600;color:var(--navy)}
   @media (max-width:760px){ .dl li{grid-template-columns:1fr;gap:0} }
 
+
+  /* Projects (compact) */
+  .pj{list-style:none}
+  .pj li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}
+  .pj li:last-child{border-bottom:none}
+  .pj-yr{font-size:13.5px;font-weight:700;color:var(--teal);padding-top:1px}
+  .pj strong{color:var(--navy)}
+  .pj-meta{display:block;font-size:13.5px;color:var(--muted)}
+
   /* Publications */
-  .pub{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .pub{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.45}
   .pub:last-child{border-bottom:none}
-  .yr-badge{font-size:13px;font-weight:700;color:#fff;background:var(--navy);border-radius:6px;text-align:center;padding:4px 0;height:fit-content}
+  .yr-badge{font-size:11.5px;font-weight:700;color:#fff;background:var(--navy);border-radius:5px;text-align:center;padding:2px 0;height:fit-content;margin-top:2px}
   .yr-badge.new{background:var(--teal)}
   .pub .t{font-weight:600;color:var(--navy)}
-  .pub .a{font-size:14.5px;color:var(--muted)}
-  .pub .v{font-size:14.5px;font-style:italic}
-  .pub .l a{font-size:13.5px;margin-right:12px}
+  .pub .a{font-size:13px;color:var(--muted);display:inline}
+  .pub .v{font-size:13px;font-style:italic;display:inline;color:var(--muted)}
+  .pub .v:before{content:" · ";font-style:normal}
+  .pub .l{display:inline;margin-left:8px}
+  .pub .l a{font-size:12.5px;margin-right:8px;font-weight:600}
 
   /* Achievements */
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:32px}
@@ -139,6 +151,7 @@
 
   @media (max-width:760px){
     .links{display:none}
+    .pj li{grid-template-columns:1fr;gap:0}
     .about{grid-template-columns:1fr}
     .pub{grid-template-columns:1fr;gap:6px}
     .yr-badge{width:64px}
@@ -303,10 +316,8 @@
       <animate attributeName="y" values="276;298;266;276" keyTimes="0;.667;.958;1" dur="24s" repeatCount="indefinite"/>
     </rect>
     <g fill="#ff7a59">
-      <circle r="4"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#dhs"/></animateMotion></circle>
-      <circle r="4"><animateMotion dur="7s" begin="-2.3s" repeatCount="indefinite"><mpath href="#dhs"/></animateMotion></circle>
-      <circle r="4"><animateMotion dur="7s" begin="-4.6s" repeatCount="indefinite"><mpath href="#dhs"/></animateMotion></circle>
-      <circle r="4"><animateMotion dur="6s" begin="-3s" repeatCount="indefinite"><mpath href="#dhs2"/></animateMotion></circle>
+      <circle r="4"><animateMotion dur="9.45s" repeatCount="indefinite"><mpath href="#dhs"/></animateMotion></circle>
+      <circle r="4"><animateMotion dur="8.10s" begin="-4.05s" repeatCount="indefinite"><mpath href="#dhs2"/></animateMotion></circle>
     </g>
   </g>
 
@@ -381,40 +392,29 @@
       <line x1="855" y1="310" x2="855" y2="322"/><line x1="929" y1="310" x2="929" y2="322"/><line x1="1002" y1="310" x2="1002" y2="322"/><line x1="1169" y1="310" x2="1169" y2="322"/>
     </g>
     <g fill="#f2b84b">
-      <circle r="4.5"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#bus"/></animateMotion></circle>
-      <circle r="4.5"><animateMotion dur="9s" begin="-1.5s" repeatCount="indefinite"><mpath href="#bus"/></animateMotion></circle>
-      <circle r="4.5"><animateMotion dur="9s" begin="-3s" repeatCount="indefinite"><mpath href="#bus"/></animateMotion></circle>
-      <circle r="4.5"><animateMotion dur="9s" begin="-4.5s" repeatCount="indefinite"><mpath href="#bus"/></animateMotion></circle>
-      <circle r="4.5"><animateMotion dur="9s" begin="-6s" repeatCount="indefinite"><mpath href="#bus"/></animateMotion></circle>
-      <circle r="4.5"><animateMotion dur="9s" begin="-7.5s" repeatCount="indefinite"><mpath href="#bus"/></animateMotion></circle>
-      <circle r="4.5"><animateMotion dur="11s" begin="-2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#bus"/></animateMotion></circle>
-      <circle r="4.5"><animateMotion dur="11s" begin="-7s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#bus"/></animateMotion></circle>
-    </g>
+      <circle r="4.5"><animateMotion dur="12.15s" repeatCount="indefinite"><mpath href="#bus"/></animateMotion></circle>
+      <circle r="4.5"><animateMotion dur="12.15s" begin="-4.05s" repeatCount="indefinite"><mpath href="#bus"/></animateMotion></circle>
+      <circle r="4.5"><animateMotion dur="12.15s" begin="-8.10s" repeatCount="indefinite"><mpath href="#bus"/></animateMotion></circle>
+      <circle r="4.5"><animateMotion dur="14.85s" begin="-2.70s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#bus"/></animateMotion></circle>
+      </g>
     <!-- data: measurements in (teal), control set-points out (white) -->
     <g>
-      <circle r="3" fill="#7fd1d7"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#p0"/></animateMotion></circle>
-      <circle r="3" fill="#ffffff"><animateMotion dur="3s" begin="-1.5s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p0"/></animateMotion></circle>
-      <circle r="3" fill="#7fd1d7"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
-      <circle r="3" fill="#ffffff"><animateMotion dur="3.4s" begin="-1.7s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p1"/></animateMotion></circle>
-      <circle r="3" fill="#7fd1d7"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
-      <circle r="3" fill="#ffffff"><animateMotion dur="1.8s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p3"/></animateMotion></circle>
-      <circle r="3" fill="#7fd1d7"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
-      <circle r="3" fill="#ffffff"><animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p4"/></animateMotion></circle>
-      <circle r="3" fill="#7fd1d7"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
-      <circle r="3" fill="#ffffff"><animateMotion dur="3s" begin="-1.5s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p6"/></animateMotion></circle>
-      <circle r="3" fill="#7fd1d7"><animateMotion dur="3s" begin="-.7s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion></circle>
-    </g>
+      <circle r="3" fill="#7fd1d7"><animateMotion dur="4.59s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+      <circle r="3" fill="#ffffff"><animateMotion dur="2.43s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p3"/></animateMotion></circle>
+      <circle r="3" fill="#7fd1d7"><animateMotion dur="3.24s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+      <circle r="3" fill="#7fd1d7"><animateMotion dur="4.05s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
+      <circle r="3" fill="#ffffff"><animateMotion dur="4.05s" begin="-2.03s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p6"/></animateMotion></circle>
+      </g>
   </g>
 
   <!-- ===== 1 OFF: original packets into the hub ===== -->
   <!-- shore power packets (always) -->
   <g fill="#f2b84b">
-    <circle r="4"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#p7"/></animateMotion></circle>
-    <circle r="4"><animateMotion dur="1.4s" begin="-.7s" repeatCount="indefinite"><mpath href="#p7"/></animateMotion></circle>
-  </g>
+    <circle r="4"><animateMotion dur="1.89s" repeatCount="indefinite"><mpath href="#p7"/></animateMotion></circle>
+    </g>
 
   <!-- ===== 3. day-ahead price panel feeding the AI-EMS ===== -->
-  <g font-family="Segoe UI,Arial,sans-serif">
+  <g font-family="Segoe UI,Arial,sans-serif" class="hide-sm">
     <rect x="850" y="14" width="220" height="84" rx="6" fill="#0b2238" fill-opacity=".85" stroke="#5fc4cb" stroke-opacity=".35"/>
     <text x="860" y="30" font-size="11" fill="#9fb6cc">Day-ahead price · reserve signals</text>
     <rect x="993" y="36" width="59" height="52" fill="#5fc4cb" opacity=".12"/>
@@ -426,7 +426,7 @@
       <animate attributeName="x1" values="860;1060" dur="24s" repeatCount="indefinite"/><animate attributeName="x2" values="860;1060" dur="24s" repeatCount="indefinite"/>
     </line>
     <use href="#mkt" fill="none" stroke="#f2b84b" stroke-opacity=".45" stroke-width="1.3" stroke-dasharray="2 5"/>
-    <circle r="3" fill="#f2b84b"><animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#mkt"/></animateMotion></circle>
+    <circle r="3" fill="#f2b84b"><animateMotion dur="3.38s" repeatCount="indefinite"><mpath href="#mkt"/></animateMotion></circle>
   </g>
 
   <!-- ===== 4. false price signal blocked by the AI-EMS ===== -->
@@ -446,7 +446,7 @@
   </g>
 
   <!-- ===== legend ===== -->
-  <g font-family="Segoe UI,Arial,sans-serif" font-size="11" fill="#d5e3ef">
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="11" fill="#d5e3ef" class="hide-sm">
     <rect x="1225" y="14" width="165" height="84" rx="6" fill="#0b2238" fill-opacity=".85" stroke="#5fc4cb" stroke-opacity=".35"/>
     <circle cx="1240" cy="32" r="4.5" fill="#f2b84b"/><text x="1252" y="36">Electricity</text>
     <g><circle cx="1240" cy="50" r="4.5" fill="#ff7a59"/><text x="1252" y="54">Heat (district heating)</text></g>
@@ -455,14 +455,23 @@
   </g>
 
   <!-- ===== labels ===== -->
-  <g font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#9fb6cc" text-anchor="middle">
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#9fb6cc" text-anchor="middle" class="hide-sm">
     <text x="125" y="370">Homes and PV</text><text x="318" y="370">Power grid</text><text x="470" y="370">Wind</text>
     <text x="645" y="370">Electric boiler and storage</text><text x="855" y="370">Battery</text>
     <text x="1012" y="370">Port loads</text><text x="1290" y="378">Crane and shore power</text>
   </g>
 </svg>
 </div>
-
+<script>
+(function(){
+  var svg=document.querySelector('.banner svg'); if(!svg||!svg.pauseAnimations) return;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ svg.pauseAnimations(); return; }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){ e[0].isIntersecting?svg.unpauseAnimations():svg.pauseAnimations(); },{threshold:0}).observe(svg);
+  }
+})();
+</script>
 
 <!-- ============ ABOUT ============ -->
 <section id="about">
@@ -492,64 +501,7 @@
 <section id="research" class="alt">
   <div class="wrap">
     <h2>Research lines</h2><div class="rule"></div>
-    <div class="rl-grid">
-
-      <article class="rl">
-        <div class="rl-head">
-          <div class="rl-icon"><svg viewBox="0 0 24 24"><rect x="3" y="10" width="5" height="5" rx="1"/><rect x="16" y="10" width="5" height="5" rx="1"/><path d="M8 12.5h8M12 6v13"/><circle cx="12" cy="5" r="2"/><circle cx="12" cy="20" r="2"/></svg></div>
-          <div><div class="rl-num">01 · Since 2019</div><h3>Packetized energy management and the Energy Internet</h3></div>
-        </div>
-        <p>Scheduling energy as discrete packets routed between homes, storage and the grid through energy routers, so that residential energy systems can be managed like a communication network.</p>
-        <div class="rl-papers-h">Key papers</div>
-        <ul class="rl-papers">
-          <li><a href="https://doi.org/10.1109/ACCESS.2020.3029251">What is Energy Internet? Concepts, technologies, and future directions</a><span>IEEE Access · 2020</span></li>
-          <li><a href="https://lutpub.lut.fi/handle/10024/165687">Heuristic-based packetized energy management for residential electricity demand</a><span>Doctoral dissertation · 2023</span></li>
-          <li><a href="https://doi.org/10.1109/JSYST.2022.3208414">Benchmarking of heuristic algorithms for energy router-based packetized energy management in smart homes</a><span>IEEE Systems Journal · 2023</span></li>
-        </ul>
-      </article>
-
-      <article class="rl">
-        <div class="rl-head">
-          <div class="rl-icon"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6"/><circle cx="9" cy="11" r="1.6"/></svg></div>
-          <div><div class="rl-num">02 · Optimisation and control</div><h3>Heuristic, multi-agent and learning-based optimisation of flexible assets</h3></div>
-        </div>
-        <p>Metaheuristics and multi-agent coordination for many distributed assets, and MILP, model predictive control and reinforcement learning for batteries and electric boilers with thermal storage in district heating, under day-ahead prices and reserve markets.</p>
-        <div class="rl-papers-h">Key papers</div>
-        <ul class="rl-papers">
-          <li><a href="https://doi.org/10.1109/ISGTEUROPE62998.2024.10863570">Crossover-BPSO driven multi-agent technology for managing local energy systems</a><span>IEEE ISGT Europe · 2024</span></li>
-          <li><a href="https://arxiv.org/abs/2609.14776">Comparative evaluation of MILP, MPC, and reinforcement learning for commercial battery dispatch</a><span>IEEE RTSI · 2026</span></li>
-          <li><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4879861">Rexcon algorithm for multi-agent resource allocation in local energy systems</a><span>SSRN preprint</span></li>
-        </ul>
-      </article>
-
-      <article class="rl">
-        <div class="rl-head">
-          <div class="rl-icon"><svg viewBox="0 0 24 24"><path d="M3 17h18l-2 4H5z"/><rect x="6" y="12" width="4" height="5"/><rect x="10" y="12" width="4" height="5"/><path d="M16 17V4M16 4h6M16 4l-5 3"/></svg></div>
-          <div><div class="rl-num">03 · Current focus</div><h3>Smart port energy systems</h3></div>
-        </div>
-        <p>Digital technologies for electrified ports: energy management of port loads and fleets, emission-aware scheduling of container-handling vehicles, and a cognitive energy management framework, developed with the Port of HaminaKotka.</p>
-        <div class="rl-papers-h">Key papers</div>
-        <ul class="rl-papers">
-          <li><a href="https://arxiv.org/abs/2610.05963">Emission-aware optimization of container handling vehicles: A HaminaKotka port case study</a><span>IEEE RTSI · 2026</span></li>
-          <li><a href="https://arxiv.org/abs/2608.24284">Cognitive energy management: Concept, framework, and demonstration in smart port energy systems</a><span>IEEE RTSI · 2026</span></li>
-          <li><a href="https://lutpub.lut.fi/handle/10024/172240">Digital technologies at the Port of HaminaKotka</a><span>LUT research report · 2026</span></li>
-        </ul>
-      </article>
-
-      <article class="rl">
-        <div class="rl-head">
-          <div class="rl-icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-          <div><div class="rl-num">04 · Resilience</div><h3>Cyber-resilient energy management</h3></div>
-        </div>
-        <p>How energy management algorithms behave when prices or data are manipulated, from cyberattacks on home energy management to false price signals that distort the load and forecasts of electric boilers.</p>
-        <div class="rl-papers-h">Key papers</div>
-        <ul class="rl-papers">
-          <li><a href="https://arxiv.org/abs/2109.11627">Home energy management systems: Operation and resilience of heuristics against cyberattacks</a><span>IEEE SMC Magazine · 2022</span></li>
-          <li>Impact of false electricity price signals on electric boiler load and price forecasting: A Finnish case study<span>IEEE RTSI · 2026</span></li>
-        </ul>
-      </article>
-
-    </div>
+    <div class="oc"><div class="oc-tabs"><button class="oc-tab on" data-i="0"><span class="oc-ic"><svg viewbox="0 0 24 24"><rect x="3" y="10" width="5" height="5" rx="1"></rect><rect x="16" y="10" width="5" height="5" rx="1"></rect><path d="M8 12.5h8M12 6v13"></path><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="20" r="2"></circle></svg></span><span><small>01</small>Packetized energy management and the Energy Internet</span></button><button class="oc-tab" data-i="1"><span class="oc-ic"><svg viewbox="0 0 24 24"><path d="M3 20h18"></path><path d="M5 16l4-5 4 3 6-8"></path><circle cx="19" cy="6" r="1.6"></circle><circle cx="9" cy="11" r="1.6"></circle></svg></span><span><small>02</small>Heuristic, multi-agent and learning-based optimisation of flexible assets</span></button><button class="oc-tab" data-i="2"><span class="oc-ic"><svg viewbox="0 0 24 24"><path d="M3 17h18l-2 4H5z"></path><rect x="6" y="12" width="4" height="5"></rect><rect x="10" y="12" width="4" height="5"></rect><path d="M16 17V4M16 4h6M16 4l-5 3"></path></svg></span><span><small>03</small>Smart port energy systems</span></button><button class="oc-tab" data-i="3"><span class="oc-ic"><svg viewbox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span><span><small>04</small>Cyber-resilient energy management</span></button></div><div class="oc-panels"><div class="oc-panel on" data-i="0"><p>Scheduling energy as discrete packets routed between homes, storage and the grid through energy routers, so that residential energy systems can be managed like a communication network.</p><div class="oc-papers"><div class="oc-p"><a class="" href="https://doi.org/10.1109/ACCESS.2020.3029251">What is Energy Internet? Concepts, technologies, and future directions</a><em>IEEE Access · 2020</em></div><div class="oc-p"><a class="" href="https://lutpub.lut.fi/handle/10024/165687">Heuristic-based packetized energy management for residential electricity demand</a><em>Doctoral dissertation · 2023</em></div><div class="oc-p"><a class="" href="https://doi.org/10.1109/JSYST.2022.3208414">Benchmarking of heuristic algorithms for energy router-based packetized energy management in smart homes</a><em>IEEE Systems Journal · 2023</em></div></div></div><div class="oc-panel" data-i="1"><p>Metaheuristics and multi-agent coordination for many distributed assets, and MILP, model predictive control and reinforcement learning for batteries and electric boilers with thermal storage in district heating, under day-ahead prices and reserve markets.</p><div class="oc-papers"><div class="oc-p"><a class="" href="https://doi.org/10.1109/ISGTEUROPE62998.2024.10863570">Crossover-BPSO driven multi-agent technology for managing local energy systems</a><em>IEEE ISGT Europe · 2024</em></div><div class="oc-p"><a class="" href="https://arxiv.org/abs/2609.14776">Comparative evaluation of MILP, MPC, and reinforcement learning for commercial battery dispatch</a><em>IEEE RTSI · 2026</em></div><div class="oc-p"><a class="" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4879861">Rexcon algorithm for multi-agent resource allocation in local energy systems</a><em>SSRN preprint</em></div></div></div><div class="oc-panel" data-i="2"><p>Digital technologies for electrified ports: energy management of port loads and fleets, emission-aware scheduling of container-handling vehicles, and a cognitive energy management framework, developed with the Port of HaminaKotka.</p><div class="oc-papers"><div class="oc-p"><a class="" href="https://arxiv.org/abs/2610.05963">Emission-aware optimization of container handling vehicles: A HaminaKotka port case study</a><em>IEEE RTSI · 2026</em></div><div class="oc-p"><a class="" href="https://arxiv.org/abs/2608.24284">Cognitive energy management: Concept, framework, and demonstration in smart port energy systems</a><em>IEEE RTSI · 2026</em></div><div class="oc-p"><a class="" href="https://lutpub.lut.fi/handle/10024/172240">Digital technologies at the Port of HaminaKotka</a><em>LUT research report · 2026</em></div></div></div><div class="oc-panel" data-i="3"><p>How energy management algorithms behave when prices or data are manipulated, from cyberattacks on home energy management to false price signals that distort the load and forecasts of electric boilers.</p><div class="oc-papers"><div class="oc-p"><a class="" href="https://arxiv.org/abs/2109.11627">Home energy management systems: Operation and resilience of heuristics against cyberattacks</a><em>IEEE SMC Magazine · 2022</em></div><div class="oc-p"><span class=" nolink">Impact of false electricity price signals on electric boiler load and price forecasting: A Finnish case study</span><em>IEEE RTSI · 2026</em></div></div></div></div></div>
   </div>
 </section>
 
@@ -557,30 +509,16 @@
 <section id="projects">
   <div class="wrap">
     <h2>Projects</h2><div class="rule"></div>
-
-    <div class="group">Postdoctoral (2023 – )</div>
-    <div class="tl">
-      <div class="tl-item"><div class="tl-yr">2026 – 2027 · Work package leader</div>
-        <h3>Flexible electric boilers as part of the energy system of the future</h3>
-        <div class="fund">Regional Council of South Karelia, EU co-financed (ERDF)</div>
-        <p>I lead WP4: AI-based control of electric boilers with thermal storage for flexibility markets.</p></div>
-      <div class="tl-item"><div class="tl-yr">2024 – 2026 · Task 1.4 leader</div>
-        <h3>Smart Grid and Energy Community Pilot in Mussalo, Kotka</h3>
-        <div class="fund">EU co-financed regional pilot, with the Port of HaminaKotka</div>
-        <p>I led the smart-port energy systems analysis and simulation task with the Port of HaminaKotka. <a href="https://lutpub.lut.fi/handle/10024/172240">Project report (LUTPub)</a></p></div>
-      <div class="tl-item"><div class="tl-yr">2023 · Visiting researcher</div>
-        <h3>COALESCE: community energy networks, Clean Watts (Portugal)</h3>
-        <div class="fund">Horizon Europe MSCA Staff Exchanges</div>
-        <p>Energy management for community energy networks with an industrial partner.</p></div>
-    </div>
-
-    <div class="group" style="margin-top:10px">Doctoral period (2019 – 2023)</div>
-    <ul class="dl">
-      <li><span class="dl-yr">2019 – 2024</span><span><strong>EnergyNet</strong>: the Energy Internet as an IoT-based cyber-physical system (Research Council of Finland). Main project of my doctoral work.</span></li>
-      <li><span class="dl-yr">2019 – 2023</span><span><strong>FIREMAN</strong>: rare-event detection with machine learning and IoT (CHIST-ERA)</span></li>
-      <li><span class="dl-yr">2018 – 2021</span><span><strong>EEIoT</strong>: energy-efficient IoT deployment (Research Council of Finland)</span></li>
-      <li><span class="dl-yr">2022 – 2023</span><span><strong>Next-uGrid</strong>: Finnish and Baltic electricity markets (Nordic Energy Research)</span></li>
-      <li><span class="dl-yr">2022</span><span><strong>ERIGrid 2.0</strong> visit to NTUA, Greece: real-time simulation and hardware-in-the-loop testing with RTDS</span></li>
+    <ul class="pj">
+      <li><span class="pj-yr">2026 – 2027</span><div><strong>Flexible electric boilers as part of the energy system of the future</strong>
+        <span class="pj-meta">Work package 4 leader · Regional Council of South Karelia, EU co-financed (ERDF)</span>
+        AI-based control of electric boilers with thermal storage for flexibility markets.</div></li>
+      <li><span class="pj-yr">2024 – 2026</span><div><strong>Smart Grid and Energy Community Pilot in Mussalo, Kotka</strong>
+        <span class="pj-meta">Task 1.4 leader · EU co-financed regional pilot, with the Port of HaminaKotka</span>
+        Smart-port energy systems analysis and simulation. <a href="https://lutpub.lut.fi/handle/10024/172240">Project report</a></div></li>
+      <li><span class="pj-yr">2023</span><div><strong>COALESCE: community energy networks, Clean Watts (Portugal)</strong>
+        <span class="pj-meta">Visiting researcher · Horizon Europe MSCA Staff Exchanges</span>
+        Energy management for community energy networks with an industrial partner.</div></li>
     </ul>
   </div>
 </section>
@@ -690,5 +628,10 @@
 
 <footer>© 2026 Hafiz Majid Hussain · Last updated November 2026</footer>
 
+<script>
+document.querySelectorAll('.oc-tab').forEach(function(t){t.addEventListener('click',function(){var i=t.dataset.i;
+ document.querySelectorAll('.oc-tab').forEach(function(x){x.classList.toggle('on',x===t);});
+ document.querySelectorAll('.oc-panel').forEach(function(p){p.classList.toggle('on',p.dataset.i===i);});});});
+</script>
 </body>
 </html>
