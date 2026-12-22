@@ -34,16 +34,20 @@
   @media (prefers-reduced-motion: reduce){ .banner svg *{animation:none!important} }
 
   /* Sections */
-  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  section{padding:40px 0;border-bottom:1px solid var(--line)}
   section.alt{background:var(--bg-alt)}
-  h2{font-size:26px;color:var(--navy);margin-bottom:8px}
-  .rule{width:48px;height:3px;background:var(--teal);margin-bottom:28px;border-radius:2px}
+  h2{font-size:24px;color:var(--navy);margin-bottom:6px}
+  .rule{width:40px;height:3px;background:var(--teal);margin-bottom:18px;border-radius:2px}
   h3{font-size:18px;color:var(--navy);margin-bottom:6px}
   p+p{margin-top:12px}
 
   /* About */
   .about{display:grid;grid-template-columns:250px 1fr;gap:40px;align-items:start}
-  .profile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;text-align:center}
+  .profile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;text-align:center;position:sticky;top:76px}
+  .ptags{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);text-align:left}
+  .ptags-h{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .ptags a{display:inline-block;font-size:12.5px;line-height:1.3;color:var(--teal);background:var(--teal-light);border-radius:14px;padding:4px 10px;margin:0 4px 6px 0}
+  .ptags a:hover{text-decoration:none;background:#d3ebee}
   .photo{width:150px;height:150px;border-radius:50%;margin:0 auto 14px;background:#dfe7ee center/cover no-repeat;
          display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
   .profile .name{font-weight:700;color:var(--navy);font-size:17px}
@@ -72,7 +76,7 @@
 .oc-tab:hover{color:var(--navy)}
 .oc-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .oc-tab.on .oc-ic svg{stroke:var(--teal)}
-.oc-panel{display:none;grid-template-columns:1fr 1.2fr;gap:32px;padding-top:22px}
+.oc-panel{display:none;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:36px;padding-top:18px}
 .oc-panel.on{display:grid}
 .oc-panel p{font-size:15.5px;color:var(--ink);line-height:1.65}
 .oc-p{font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -141,6 +145,27 @@
   .by-h{font-size:12px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
   .by em{color:var(--navy);font-weight:600}
   .by span{display:block;font-size:13.5px;color:var(--muted)}
+
+
+  .achl{list-style:none}
+  .achl li{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.45}
+  .achl li:last-child{border-bottom:none}
+  .ach-b{font-size:11px;font-weight:700;color:#fff;background:var(--navy);border-radius:5px;text-align:center;padding:2px 0;text-transform:uppercase;letter-spacing:.4px}
+  /* Beyond research strip */
+  section.strip{padding:22px 0}
+  .by-strip{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:22px;align-items:start}
+  .by-title{font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.6px;padding-top:2px;white-space:nowrap}
+  .by-item{display:flex;gap:9px;font-size:13.5px;line-height:1.45;color:var(--ink)}
+  .by-item svg{flex:0 0 20px;width:20px;height:20px;fill:none;stroke:var(--teal);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+  .by-item span{display:block;font-size:11px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.5px}
+  .by-item em{color:var(--navy);font-weight:600}
+  /* Footer with contact */
+  .site-foot{background:var(--navy);color:#d5e3ef;padding:26px 0 16px;font-size:14px;text-align:left}
+  .foot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .site-foot strong{display:block;color:#7fd1d7;font-size:12px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
+  .site-foot a{color:#ffffff}
+  .foot-copy{margin-top:18px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:#9fb6cc}
+  @media (max-width:900px){ .by-strip{grid-template-columns:repeat(2,minmax(0,1fr))} .by-title{grid-column:1/-1} .foot-grid{grid-template-columns:1fr;gap:12px} .profile{position:static} }
 
   /* Contact */
   .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
@@ -487,6 +512,13 @@
         <a class="chip" href="https://scholar.google.com/citations?user=6rwHiIsAAAAJ&hl=en">Scholar</a>
         <a class="chip" href="mailto:majid.hussain@lut.fi">Email</a>
       </div>
+      <div class="ptags">
+        <div class="ptags-h">Research lines</div>
+        <a href="#research" data-i="0">Packetized energy management</a>
+        <a href="#research" data-i="1">Heuristic, multi-agent and learning-based optimisation</a>
+        <a href="#research" data-i="2">Smart port energy systems</a>
+        <a href="#research" data-i="3">Cyber-resilient energy management</a>
+      </div>
     </div>
     <div>
       <h2>About</h2><div class="rule"></div>
@@ -572,66 +604,51 @@
 
 <!-- ============ ACHIEVEMENTS ============ -->
 <section id="achievements">
-  <div class="wrap ach">
+  <div class="wrap">
     <h2>Achievements</h2><div class="rule"></div>
-    <div class="grid">
-      <div class="card"><h3>Leadership and funding</h3><ul>
-        <li>Work package 4 leader, electric boiler project (2026 – 2027)</li>
-        <li>Task 1.4 leader, Mussalo smart grid pilot, working with the Port of HaminaKotka (2024 – 2026)</li>
-        <li>LUT Research Foundation grant<!-- TODO: add year and purpose --></li>
-        <li>Competitive mobility: ERIGrid 2.0 transnational access (NTUA, 2022); MSCA COALESCE secondment (Clean Watts, 2023)</li>
-      </ul></div>
-      <div class="card"><h3>Scientific community</h3><ul>
-        <li>Session chair, IEEE RTSI 2026 (<em>Digitalisation, ICT and Cybersecurity in Energy Infrastructure</em>)</li>
-        <li>Session chair, IEEE PES ISGT Europe 2024 (<em>Demand Response</em>)</li>
-        <li>Technical programme committee, IEEE ISC2 2021</li>
-        <li>About 30 reviews for IEEE Access, Applied Energy, Energy, Energies and others</li>
-      </ul></div>
-      <div class="card"><h3>Teaching, outreach and open science</h3><ul>
-        <li>Certificate for Teaching Skills (23 ECTS), LUT / TAMK, 2024</li>
-        <li><em>Energy Internet</em> course (3 ECTS, ~50 students): designed its open GitHub course platform</li>
-        <li>Research featured in <a href="https://www.lut.fi/en/news/energy-internet-can-eliminate-energy-poverty-and-harmful-emissions">LUT news</a> and <em>Rakennustekniikka</em> magazine (2023)</li>
-        <li>Invited lectures, DHA Suffa University and MiTE, Pakistan</li>
-      </ul></div>
-    </div>
+    <ul class="achl">
+      <li><span class="ach-b">Funding</span><span>LUT Research Foundation grant</span></li>
+      <li><span class="ach-b">Mobility</span><span>ERIGrid 2.0 transnational access, NTUA, Greece (2022)</span></li>
+      <li><span class="ach-b">Mobility</span><span>MSCA COALESCE secondment, Clean Watts, Portugal (2023)</span></li>
+      <li><span class="ach-b">Service</span><span>Session chair, IEEE RTSI 2026: <em>Digitalisation, ICT and Cybersecurity in Energy Infrastructure</em></span></li>
+      <li><span class="ach-b">Service</span><span>Session chair, IEEE PES ISGT Europe 2024, Croatia: <em>Demand Response</em></span></li>
+      <li><span class="ach-b">Service</span><span>Technical programme committee, IEEE ISC2 2021</span></li>
+      <li><span class="ach-b">Service</span><span>About 30 reviews for IEEE Access, Applied Energy, Energy, Energies and others</span></li>
+      <li><span class="ach-b">Teaching</span><span>Certificate for Teaching Skills (23 ECTS), LUT / TAMK, 2024</span></li>
+      <li><span class="ach-b">Teaching</span><span><em>Energy Internet</em> course (3 ECTS, ~50 students): designed its open GitHub course platform</span></li>
+      <li><span class="ach-b">Outreach</span><span>Research featured in <a href="https://www.lut.fi/en/news/energy-internet-can-eliminate-energy-poverty-and-harmful-emissions">LUT news</a> and <em>Rakennustekniikka</em> magazine (2023)</span></li>
+      <li><span class="ach-b">Outreach</span><span>Invited lectures, DHA Suffa University and MiTE, Pakistan</span></li>
+    </ul>
   </div>
 </section>
 
 <!-- ============ BEYOND RESEARCH ============ -->
-<section id="beyond" class="alt">
-  <div class="wrap">
-    <h2>Beyond research</h2><div class="rule"></div>
-    <div class="by-grid">
-      <div class="by"><div class="by-icon"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg></div>
-        <div><div class="by-h">Reading: academic</div><em>Cyber-Physical Power Systems State Estimation</em><span>A. Bretas et al.</span></div></div>
-      <div class="by"><div class="by-icon"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5z"/><path d="M12 6v14"/></svg></div>
-        <div><div class="by-h">Reading: outside academia</div><em>Atomic Habits</em><span>James Clear</span></div></div>
-      <div class="by"><div class="by-icon"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M6 10v5c3 2.5 9 2.5 12 0v-5"/></svg></div>
-        <div><div class="by-h">Currently learning</div>Deepening my understanding of reinforcement learning</div></div>
-      <div class="by"><div class="by-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="5"/><path d="M12.5 12.5L20 20"/><circle cx="18" cy="5" r="1.5"/></svg></div>
-        <div><div class="by-h">Sports</div>Squash and badminton</div></div>
-    </div>
+<section id="beyond" class="alt strip">
+  <div class="wrap by-strip">
+    <div class="by-title">Beyond research</div>
+    <div class="by-item"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg><div><span>Reading: academic</span><em>Cyber-Physical Power Systems State Estimation</em>, A. Bretas et al.</div></div>
+    <div class="by-item"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5z"/><path d="M12 6v14"/></svg><div><span>Reading: outside academia</span><em>Atomic Habits</em>, James Clear</div></div>
+    <div class="by-item"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M6 10v5c3 2.5 9 2.5 12 0v-5"/></svg><div><span>Currently learning</span>Deepening my understanding of reinforcement learning</div></div>
+    <div class="by-item"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="5"/><path d="M12.5 12.5L20 20"/><circle cx="18" cy="5" r="1.5"/></svg><div><span>Sports</span>Squash and badminton</div></div>
   </div>
 </section>
 
-<!-- ============ CONTACT ============ -->
-<section id="contact">
-  <div class="wrap">
-    <h2>Contact</h2><div class="rule"></div>
-    <div class="contact">
-      <div><strong>Email</strong><a href="mailto:majid.hussain@lut.fi">majid.hussain@lut.fi</a></div>
-      <div><strong>Address</strong>LUT School of Energy Systems<br>Yliopistonkatu 34, 53850 Lappeenranta, Finland</div>
-      <div><strong>Profiles</strong><a href="https://scholar.google.com/citations?user=6rwHiIsAAAAJ&hl=en">Google Scholar</a> · <a href="https://lut.fi/en/profiles/majid-hussain">LUT profile</a></div>
-    </div>
+<footer id="contact" class="site-foot">
+  <div class="wrap foot-grid">
+    <div><strong>Contact</strong><a href="mailto:majid.hussain@lut.fi">majid.hussain@lut.fi</a><br><a href="mailto:hafizmajidhussain.pk@gmail.com">hafizmajidhussain.pk@gmail.com</a></div>
+    <div><strong>Address</strong>LUT School of Energy Systems, Yliopistonkatu 34, 53850 Lappeenranta, Finland</div>
+    <div><strong>Profiles</strong><a href="https://scholar.google.com/citations?user=6rwHiIsAAAAJ&hl=en">Google Scholar</a> · <a href="https://lut.fi/en/profiles/majid-hussain">LUT profile</a></div>
   </div>
-</section>
-
-<footer>© 2026 Hafiz Majid Hussain · Last updated November 2026</footer>
+  <div class="wrap foot-copy">© 2026 Hafiz Majid Hussain · Last updated December 2026</div>
+</footer>
 
 <script>
 document.querySelectorAll('.oc-tab').forEach(function(t){t.addEventListener('click',function(){var i=t.dataset.i;
  document.querySelectorAll('.oc-tab').forEach(function(x){x.classList.toggle('on',x===t);});
  document.querySelectorAll('.oc-panel').forEach(function(p){p.classList.toggle('on',p.dataset.i===i);});});});
+</script>
+<script>
+document.querySelectorAll('.ptags a').forEach(function(a){a.addEventListener('click',function(){var t=document.querySelector('.oc-tab[data-i="'+a.dataset.i+'"]'); if(t) t.click();});});
 </script>
 </body>
 </html>
